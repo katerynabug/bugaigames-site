@@ -332,6 +332,7 @@ window.SITE_CONTENT = {
           { text: "Terms of Service", url: "terms.html" },
           { text: "Faino privacy", url: "faino-privacy.html" },
           { text: "Faino terms", url: "faino-terms.html" },
+          { text: "Faino: delete account", url: "faino-delete-account.html" },
           { text: "Press kit", url: "" },
         ],
       },
