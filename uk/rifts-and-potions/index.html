@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<!-- Written by translate/build_uk.py from the English page: edit that one. -->
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="../../language.js"></script>
+<title>Rifts &amp; Potions: вари зілля й відправляй героїв у походи | Bugai Games</title>
+<meta name="description" content="Idle-гра про лабораторію зілля. Вари зілля, проводь із ним героїв повз небезпеки в походах і вари знову з інгредієнтів, які вони приносять. У розробці для ПК та Android." />
+<link rel="canonical" href="https://bugaigames.com/uk/rifts-and-potions/" />
+<link rel="alternate" hreflang="en" href="https://bugaigames.com/rifts-and-potions/" />
+<link rel="alternate" hreflang="uk" href="https://bugaigames.com/uk/rifts-and-potions/" />
+<link rel="alternate" hreflang="x-default" href="https://bugaigames.com/rifts-and-potions/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bugai Games" />
+<meta property="og:title" content="Rifts &amp; Potions" />
+<meta property="og:description" content="Idle-гра про лабораторію зілля. Вари зілля, проводь із ним героїв повз небезпеки в походах і вари знову з того, що вони приносять." />
+<meta property="og:url" content="https://bugaigames.com/uk/rifts-and-potions/" />
+<meta property="og:image" content="https://bugaigames.com/rifts-and-potions/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="Напис Rifts &amp; Potions і дві пляшечки зілля перед сяйливим фіолетовим розломом" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0d0b22" />
+<link rel="icon" type="image/png" href="../../rifts-and-potions/images/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+SC:wght@600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0b22; --bg-2: #15143a; --fg: #f1ede4; --fg-dim: #aaa8c6;
+    --line: rgba(241,237,228,0.14);
+    --cream: #f4e8cd; --gold: #f3b53a; --glow: #58c4ff;
+    --card: #2c3a78; --card-edge: #7089d6; --red: #e0574f; --red-soft: #ff9a91; --green: #9fe28f;
+    --display: 'Cinzel', 'Cormorant SC', 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; font-size: 18px; line-height: 1.55; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  ul, ol { list-style: none; }
+  ::selection { background: var(--gold); color: var(--bg); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--cream); line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--bg); padding: 8px 14px; z-index: 9; }
+  .skip:focus { left: 12px; }
+
+  /* Hero: the rift, with the title on its dark side */
+  .hero { position: relative; overflow: hidden; background: #0d0b22; }
+  .hero-bg { position: absolute; width: 145%; max-width: none; left: -2.7%; top: 50%; transform: translateY(-47%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(13,11,34,0.55) 0, rgba(13,11,34,0) 22%, rgba(13,11,34,0) 62%, var(--bg) 100%), linear-gradient(90deg, rgba(13,11,34,0.94) 0, rgba(13,11,34,0.82) 34%, rgba(13,11,34,0) 66%); }
+  .hero .wrap { position: relative; z-index: 2; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .nav a { text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+  .brand-mark { width: 22px; height: 22px; background: var(--fg); border-radius: 4px; position: relative; }
+  .brand-mark::before { content: ""; position: absolute; inset: 4px 5px; background: var(--bg); border-radius: 1px; }
+  .brand-mark::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; transform: translateX(-50%); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav-links a:hover { border-color: var(--gold); }
+  .hero-text { max-width: 600px; padding: 56px 0 150px; }
+  .back { display: inline-block; font-family: var(--mono); font-size: 13px; color: #cfc8f2; text-decoration: none; margin-bottom: 60px; }
+  .back:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  h1 { font-size: clamp(50px, 7vw, 92px); line-height: 1; }
+  .lead { font-size: 22px; line-height: 1.5; margin-top: 30px; max-width: 25em; }
+  .status { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; font-weight: 500; font-size: 17px; color: var(--cream); }
+  .status::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
+
+  section { padding: 120px 0 0; }
+  .num { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 22px; }
+  .num::before { content: ""; width: 9px; height: 9px; background: var(--gold); }
+  h2 { font-size: clamp(32px, 4vw, 52px); max-width: 20em; }
+  .sub { color: var(--fg-dim); font-size: 20px; max-width: 36em; margin-top: 20px; }
+  .shot { border: 1px solid #4b4a80; border-radius: 6px; }
+
+  /* The two loops */
+  .loop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 56px; align-items: center; margin-top: 64px; }
+  .loop.flip { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 72px; }
+  .loop h3 { font-size: 30px; }
+  .loop p { margin-top: 16px; }
+
+  /* The fork: two routes drawn the way the game draws its cards */
+  .fork { margin-top: 56px; border-block: 1px solid var(--line); }
+  .route { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px 0; }
+  .route + .route { border-top: 1px solid var(--line); }
+  .route h3 { font-size: 23px; }
+  .route .why { color: var(--fg-dim); font-size: 17px; margin-top: 8px; }
+  .route .total { font-weight: 600; margin-top: 12px; }
+  .good { color: var(--green); } .bad { color: var(--red-soft); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; }
+  .node { position: relative; aspect-ratio: 1; background: var(--card) url(../../rifts-and-potions/images/card-texture.webp) center / cover; border: 2px solid var(--card-edge); border-radius: 4px; padding: 14px 10px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .node + .node::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 44px; height: 2px; background: #cdd2ea; }
+  .node b { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--cream); }
+  .node img { width: 46px; height: 46px; margin-top: auto; }
+  .node .gain { font-size: 14px; line-height: 1.3; margin-top: 5px; }
+  .node .secs { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 14px; color: #ffe08a; }
+  .node.end { background: #57504c; border-color: #8f857c; justify-content: center; }
+  .cards.short .node.end { grid-column: 4; }
+  .cards.short .node.end::before { width: calc(200% + 140px); }
+  .aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 40px; }
+
+  /* Potion shelf */
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin-top: 48px; }
+  .potion { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; padding: 30px 0; border-top: 1px solid var(--line); }
+  .potion img { height: 136px; width: auto; max-width: 96px; object-fit: contain; justify-self: center; }
+  .potion h3 { font-size: 20px; }
+  .potion p { font-size: 17px; line-height: 1.45; margin-top: 8px; }
+  .potion .mix { color: var(--fg-dim); font-size: 15px; }
+
+  /* Heroes */
+  .heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 52px; }
+  .hero-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #4b4a80; border-radius: 6px; }
+  .hero-card h3 { font-size: 22px; margin-top: 20px; }
+  .hero-card p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: #cfcde2; }
+
+  /* Places */
+  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; }
+  .place img { width: 100%; border-radius: 6px; }
+  .place h3 { font-size: 30px; margin-top: 26px; }
+  .place p { margin-top: 12px; }
+
+  /* Screens */
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; margin-top: 52px; }
+  .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  figcaption { margin-top: 14px; font-size: 17px; color: var(--fg-dim); }
+  .cap-note { color: var(--fg-dim); font-size: 16px; margin-top: 28px; }
+
+  /* Status */
+  .now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; padding-bottom: 120px; }
+  .now .big { font-size: 20px; margin-top: 24px; max-width: 30em; }
+  .mail { display: inline-block; margin-top: 26px; font-size: 22px; font-weight: 600; color: var(--gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .mail:hover { color: var(--cream); }
+  .spec { border-top: 1px solid var(--line); align-self: start; }
+  .spec div { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .spec dt { color: var(--fg-dim); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 15px; color: var(--fg-dim); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+  footer a { text-underline-offset: 4px; text-decoration-color: var(--line); }
+  footer a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-text > * { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { translate: 0 18px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+  }
+
+  @media (max-width: 1080px) {
+    .route { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  }
+  @media (max-width: 860px) {
+    .loop, .loop.flip, .now, .aside { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .loop.flip img { order: 2; }
+    .now { gap: 48px; }
+    .places, .shots { grid-template-columns: minmax(0, 1fr); }
+    .hero-bg { width: 230%; left: -60%; top: 0; transform: none; }
+    .hero::before { background: linear-gradient(180deg, rgba(13,11,34,0.6) 0, rgba(13,11,34,0.1) 20%, rgba(13,11,34,0.75) 46%, var(--bg) 74%); }
+    .hero-text { padding-bottom: 40px; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    .nav-links { gap: 18px; font-size: 14px; }
+    .brand { font-size: 16px; gap: 9px; }
+    .hero-text { padding-top: 26px; }
+    .back { margin-bottom: 150px; }
+    .lead { font-size: 19px; margin-top: 22px; }
+    .sub, .now .big { font-size: 18px; }
+    section { padding-top: 88px; }
+    .loop { margin-top: 44px; } .loop.flip { margin-top: 56px; }
+    .loop h3, .place h3 { font-size: 26px; }
+    /* Routes run downwards, one card per row */
+    .cards, .cards.short { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .node { aspect-ratio: auto; min-height: 68px; flex-direction: row; gap: 12px; text-align: left; padding: 10px 14px; }
+    .node img { width: 40px; height: 40px; margin: 0; order: -1; }
+    .node b { font-size: 16px; }
+    .node .gain { margin: 0 0 0 auto; text-align: right; }
+    .node .secs { margin: 0; align-self: center; }
+    .node.end { justify-content: flex-start; }
+    .cards.short .node.end { grid-column: auto; }
+    .node + .node::before, .cards.short .node.end::before { right: auto; left: 34px; top: auto; bottom: calc(100% + 2px); width: 2px; height: 22px; }
+    .shelf { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+    .potion { padding: 24px 0; }
+    .heroes { gap: 32px 14px; }
+    .hero-card h3 { font-size: 18px; margin-top: 14px; }
+    .hero-card p { font-size: 16px; }
+    .spec div { grid-template-columns: 100px 1fr; }
+    .mail { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Перейти до вмісту</a>
+
+<div class="hero">
+  <img class="hero-bg" src="../../rifts-and-potions/images/rift-hall.webp" width="1920" height="1080" alt="" />
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Bugai&nbsp;Games</a>
+      <nav class="nav-links" aria-label="Сайт студії">
+        <a href="../index.html#work">Ігри</a>
+        <a href="../index.html#studio">Студія</a>
+        <a href="../index.html#contact">Контакти</a>
+        <a class="lang" href="../../rifts-and-potions/" lang="en" hreflang="en" title="In English">EN</a>
+      </nav>
+    </header>
+    <div class="hero-text">
+      <a class="back" href="../index.html#work">← Усі ігри</a>
+      <h1>Rifts &amp; Potions</h1>
+      <p class="lead">Idle-гра про лабораторію зілля. Вари зілля, проводь із ним героїв повз небезпеки в походах і вари знову з інгредієнтів, які герої приносять.</p>
+      <p class="status">У розробці для ПК та Android</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <section id="loops" style="padding-top:72px">
+    <p class="num">01 / Як у це грати</p>
+    <h2>Лабораторія забезпечує походи. Походи забезпечують лабораторію.</h2>
+
+    <div class="loop">
+      <div>
+        <h3>Вари в лабораторії</h3>
+        <p>Постав рецепт на казан, і він варитиме, доки вистачає інгредієнтів. Спочатку казан один, згодом їх стане три.</p>
+        <p>Кожен рецепт рахує, скільки разів його зварено. Досягни мети й отримай постійний бонус, наприклад швидше варіння.</p>
+      </div>
+      <img class="shot" src="../../rifts-and-potions/images/shot-lab.webp" width="1600" height="900" alt="Лабораторія: три чавунні казани на сяйливих блакитних колах, у кожному вариться інше зілля" />
+    </div>
+
+    <div class="loop flip">
+      <img class="shot" src="../../rifts-and-potions/images/shot-grove.webp" width="1600" height="900" alt="Мапа Сутінкового гаю: картки, з’єднані лініями, таймер походу й Лісова вартова на картці «Заросле святилище»" loading="lazy" />
+      <div>
+        <h3>Досліджуй мапу з карток</h3>
+        <p>Кожна картка — це справа в тому місці: назбирати пелюсток, розчистити святилище від терну, піти по слідах. На неї йде кілька секунд, вона може дати інгредієнти або поранити мандрівника й відкриває картки за собою. Похід закінчується, коли спливає час.</p>
+        <p>Пройди маршрут один раз, і герой зможе його повторювати, навіть коли гру закрито. Щоразу герой випиває те саме зілля, тож казани мають встигати.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="potions">
+    <p class="num">02 / Навіщо потрібне зілля</p>
+    <h2>Правильне зілля відкриває кращу дорогу.</h2>
+    <p class="sub">Частина Сутінкового гаю тоне в суцільній темряві. Обидва ці маршрути ведуть до того самого святилища по той бік.</p>
+
+    <div class="fork">
+      <div class="route">
+        <div>
+          <h3>Із Зіллям нічної завіси</h3>
+          <p class="why">Одна Пелюстка місячної тіні, десять секунд у казані. Дає Нічний зір.</p>
+          <p class="total good">3 секунди, жодної подряпини</p>
+        </div>
+        <ol class="cards short">
+          <li class="node"><b>Крізь темряву</b><img src="../../rifts-and-potions/images/effect-night-vision.webp" width="128" height="128" alt="" /><span class="gain">Потрібен Нічний зір</span><span class="secs">3 с</span></li>
+          <li class="node end"><b>Заросле святилище</b></li>
+        </ol>
+      </div>
+      <div class="route">
+        <div>
+          <h3>Без нього</h3>
+          <p class="why">Доводиться навпомацки пробиратися крізь терен. Травми знижують бойовий дух, а через це сповільнюється решта походу.</p>
+          <p class="total bad">22 секунди, три травми</p>
+        </div>
+        <ol class="cards">
+          <li class="node"><b>Іти на світло</b><img src="../../rifts-and-potions/images/effect-scratch.webp" width="128" height="128" alt="" /><span class="gain bad">Подряпина</span><span class="secs">3 с</span></li>
+          <li class="node"><b>Крізь терен</b><img src="../../rifts-and-potions/images/effect-wound.webp" width="128" height="128" alt="" /><span class="gain bad">Рана</span><span class="secs">6 с</span></li>
+          <li class="node"><b>Через коріння</b><img src="../../rifts-and-potions/images/effect-twisted-ankle.webp" width="128" height="128" alt="" /><span class="gain bad">Підвернута нога</span><span class="secs">13 с</span></li>
+          <li class="node end"><b>Заросле святилище</b></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="aside">
+      <p>Зілля має й побічні ефекти. Зілля нічної завіси подразнює очі, а подразнені очі скасовують Пильне око, якого потребує інша картка в гаю. Мікстура ясних очей знімає подразнення.</p>
+      <p>Або візьми правильного героя. Місячна розвідниця бачить у темряві без жодного зілля. Успіх картки ніколи не залежить від кидка кубика, тож дієвий план працюватиме й надалі.</p>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <p class="num">03 / На полиці</p>
+    <h2>Шість напоїв, які можна зварити.</h2>
+    <div class="shelf">
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-keen-eye.webp" width="179" height="360" alt="" loading="lazy" /><div><h3>Відвар пильного ока</h3><p>Показує сліди та інші деталі, які легко проґавити. Звужує поле зору.</p><p class="mix">Зоряна ягода, Світлолоза</p></div></article>
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-noctveil.webp" width="213" height="360" alt="" loading="lazy" /><div><h3>Зілля нічної завіси</h3><p>Дає бачити в темряві, але має чотири побічні ефекти.</p><p class="mix">Пелюстка місячної тіні</p></div></article>
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-cleareye.webp" width="233" height="360" alt="" loading="lazy" /><div><h3>Мікстура ясних очей</h3><p>Знімає подразнення очей, і Пильне око знову діє.</p><p class="mix">Світлолоза</p></div></article>
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-glowsap.webp" width="251" height="360" alt="" loading="lazy" /><div><h3>Настоянка сяйного соку</h3><p>Той, хто її вип’є, сяє й розганяє туман на мапі. Скасовує Нічний зір.</p><p class="mix">Зоряна ягода, Світлолоза, Пелюстка місячної тіні</p></div></article>
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-feylight.webp" width="201" height="360" alt="" loading="lazy" /><div><h3>Напій фейського сяйва</h3><p>Дає більше часу в Долині фейського сяйва, але навіює сонливість.</p><p class="mix">Пелюстка місячної тіні, Сутінкова лаванда</p></div></article>
+      <article class="potion"><img src="../../rifts-and-potions/images/potion-owl-sight.webp" width="227" height="360" alt="" loading="lazy" /><div><h3>Еліксир совиного зору</h3><p>Нічний зір і Пильне око в одній пляшечці. Звужує поле зору.</p><p class="mix">Пил світлячків, Крило феї</p></div></article>
+    </div>
+  </section>
+
+  <section id="heroes">
+    <p class="num">04 / Герої</p>
+    <h2>Кожному герою легко на своєму маршруті.</h2>
+    <p class="sub">Спочатку ти мандруєш наодинці, а героїв знаходиш у походах. Кожен герой здобуває рівні й вивчає нові вміння.</p>
+    <div class="heroes">
+      <article class="hero-card"><img src="../../rifts-and-potions/images/hero-forest-warden.webp" width="600" height="800" alt="Лісова вартова: зеленошкіра жінка з рогами, листям і дерев’яним посохом" loading="lazy" /><h3>Лісова вартова</h3><p>Знає короткі стежки Сутінкового гаю й діє там на 10% швидше.</p></article>
+      <article class="hero-card"><img src="../../rifts-and-potions/images/hero-lunar-scout.webp" width="600" height="800" alt="Місячна розвідниця: жінка із совиними крилами, у білому совиному каптурі та фіолетовому вбранні під повним місяцем" loading="lazy" /><h3>Місячна розвідниця</h3><p>Із совиного народу. Має Нічний зір від початку, тож для темних місць зілля їй не потрібне.</p></article>
+      <article class="hero-card"><img src="../../rifts-and-potions/images/hero-frost-bloom.webp" width="600" height="800" alt="Крижана квітка: бліда фея з крижаними крилами тримає замерзлу квітку" loading="lazy" /><h3>Крижана квітка</h3><p>Крижана фея. Ніколи не стає сонною і збирає на 15% більше есенцій.</p></article>
+      <article class="hero-card"><img src="../../rifts-and-potions/images/hero-palace-thief.webp" width="600" height="800" alt="Палацовий злодій: єнот у каптурі з мотком мотузки на поясі біля прочинених дверей" loading="lazy" /><h3>Палацовий злодій</h3><p>Спритні лапи, тиха хода й на 10% більша швидкість у залах Долини фейського сяйва.</p></article>
+    </div>
+  </section>
+
+  <section id="places">
+    <p class="num">05 / Місця</p>
+    <h2>Два місця, які можна буде дослідити в демоверсії.</h2>
+    <div class="places">
+      <article class="place"><img src="../../rifts-and-potions/images/twilight-grove.webp" width="1216" height="812" alt="Сутінковий гай: старі голі дерева під величезним фіолетовим місяцем" loading="lazy" /><h3>Сутінковий гай</h3><p>Ліс, де сутінки тривають надто довго. Збирай Пелюстки місячної тіні, Світлолозу й Зоряні ягоди та дізнайся, чому рослини тут ростуть саме так.</p></article>
+      <article class="place"><img src="../../rifts-and-potions/images/feylight-hollow.webp" width="1216" height="812" alt="Долина фейського сяйва: блакитний палац фей із сяйливими годинниками й освітленою аркою серед лісу" loading="lazy" /><h3>Долина фейського сяйва</h3><p>Палац фей у розпал бенкету, на який тебе не запросили. Нехай герольд оголосить твій прихід, або прослизни попід задньою стіною, а тоді здобудь прихильність гостей, перш ніж через підозри вийде час.</p></article>
+    </div>
+  </section>
+
+  <section id="screens">
+    <p class="num">06 / Екрани</p>
+    <h2>З поточної версії.</h2>
+    <div class="shots">
+      <figure><img class="shot" src="../../rifts-and-potions/images/shot-recipes.webp" width="1200" height="923" alt="Книга рецептів на пергаменті: зілля, інгредієнти, час варіння й бонус" loading="lazy" /><figcaption>Книга рецептів: що покласти, скільки варити і який бонус попереду.</figcaption></figure>
+      <figure><img class="shot" src="../../rifts-and-potions/images/shot-dark.webp" width="1600" height="900" alt="Картка «Крізь темряву» в червоній рамці, бо потребує Нічного зору, поруч із відкритою карткою «Іти на світло»" loading="lazy" /><figcaption>Червона рамка означає, що чогось бракує. Тут це Нічний зір.</figcaption></figure>
+      <figure><img class="shot" src="../../rifts-and-potions/images/shot-feast.webp" width="1600" height="900" alt="Бенкетний стіл Долини фейського сяйва згори, з картками обабіч" loading="lazy" /><figcaption>За довгим столом у Долині фейського сяйва. Картки зі знаком питання ще треба знайти.</figcaption></figure>
+      <figure><img class="shot" src="../../rifts-and-potions/images/shot-warden.webp" width="1600" height="900" alt="Екран Лісової вартової: вміння, бойовий дух і нагороди наступних рівнів" loading="lazy" /><figcaption>Сторінка Лісової вартової з уміннями, які вона вивчає з кожним рівнем.</figcaption></figure>
+    </div>
+    <p class="cap-note">Гра ще не завершена, тож ці екрани зміняться. Поки що вона лише англійською, а назви на цій сторінці — наш робочий переклад.</p>
+  </section>
+
+  <section id="status" class="now">
+    <div>
+      <p class="num">07 / Що зараз</p>
+      <h2>Ще в розробці.</h2>
+      <p class="big">Завантажити чи купити Rifts &amp; Potions поки не можна. Ми працюємо над демоверсією із Сутінковим гаєм і Долиною фейського сяйва.</p>
+      <p class="big">Якщо маєш запитання про гру, напиши нам.</p>
+      <a class="mail" href="mailto:hello@bugaigames.com">hello@bugaigames.com</a>
+    </div>
+    <dl class="spec">
+      <div><dt>Жанр</dt><dd>Idle-гра з варінням зілля й походами</dd></div>
+      <div><dt>Гравці</dt><dd>Один</dd></div>
+      <div><dt>Платформи</dt><dd>ПК та Android</dd></div>
+      <div><dt>Рушій</dt><dd>Godot</dd></div>
+      <div><dt>Стан</dt><dd>У розробці, дати виходу ще немає</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Bugai Games, Lda.</span>
+    <a href="../index.html#work">Усі ігри</a>
+  </div>
+</footer>
+</body>
+</html>

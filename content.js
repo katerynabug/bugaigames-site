@@ -16,6 +16,9 @@
      • Every line that ends with a comma needs to keep its comma.
      • If something looks broken after an edit, undo your last change (Cmd+Z) and save.
 
+   The Ukrainian page does not change by itself: ask Claude to update it after
+   an edit here (translate/build_uk.py).
+
    Tip: anything written after  //  on a line is just a note to you. The website
    ignores it. You can ignore it too.
    ========================================================================== */

@@ -3,8 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<script src="language.js"></script>
 <title>Bugai Games</title>
 <meta name="description" id="metaDesc" content="" />
+<link rel="alternate" hreflang="en" href="https://bugaigames.com/" />
+<link rel="alternate" hreflang="uk" href="https://bugaigames.com/uk/" />
+<link rel="alternate" hreflang="x-default" href="https://bugaigames.com/" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Archivo+Black&display=swap" rel="stylesheet" />
@@ -134,7 +138,9 @@
   @media(min-width:768px){ .nav-mid { display: flex; } }
   .nav-mid a { color: var(--fg-dim); transition: color .25s; }
   .nav-mid a:hover { color: var(--fg); }
-  .nav-right { display: flex; align-items: center; gap: 16px; }
+  .nav-right { display: flex; align-items: center; gap: 20px; }
+  .lang { font-size: 14px; font-weight: 500; padding: 8px 4px; color: var(--fg-dim); transition: color .25s; }
+  .lang:hover { color: var(--fg); }
 
   /* ============================================================ */
   /* Hero                                                          */
@@ -414,6 +420,7 @@
     <a href="#contact">Contact</a>
   </div>
   <div class="nav-right">
+    <a class="lang" href="uk/" lang="uk" hreflang="uk" title="Українською">UA</a>
     <a href="#contact" class="inline-btn alt nav-cta">Say hi <span class="ib-arrow">↗</span></a>
   </div>
 </nav>
