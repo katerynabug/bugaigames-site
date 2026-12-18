@@ -69,10 +69,10 @@ window.SITE_CONTENT = {
     // Leave image as "" to hide that prop. A prop also hides itself if its
     // image file isn't found, so the wordmark always looks clean.
     props: [
-      { image: "images/dice.png",     corner: "top-left",     size: 16, rotation: -6 },
-      { image: "images/cauldron.png", corner: "top-right",    size: 17, rotation: -2 },
-      { image: "images/shield.png",   corner: "bottom-left",  size: 17, rotation: -4 },
-      { image: "images/arrow.png",    corner: "bottom-right", size: 14, rotation: 6 },
+      { image: "images/dice.webp",     corner: "top-left",     size: 16, rotation: -6 },
+      { image: "images/cauldron.webp", corner: "top-right",    size: 17, rotation: -2 },
+      { image: "images/shield.webp",   corner: "bottom-left",  size: 17, rotation: -4 },
+      { image: "images/arrow.webp",    corner: "bottom-right", size: 14, rotation: 6 },
     ],
 
     /* ----- used when style is "headline" ----- */
