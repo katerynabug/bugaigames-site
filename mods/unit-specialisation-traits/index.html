@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Specialisation Traits: every unit&#x27;s trait</title>
+<meta name="description" content="Search the trait of every unit type in the Total War: Warhammer III mod Unit Specialisation Traits.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&amp;family=Instrument+Serif:ital@1&amp;display=swap">
+<link rel="stylesheet" href="../mods.css">
+<link rel="icon" type="image/png" href="../images/icon.png">
+</head>
+<body>
+<div class="wrap">
+<header class="top"><a href="../../">Bugai Games</a><nav><a href="../">Warhammer mods</a></nav></header>
+<main>
+<h1>Every trait in <em>Unit Specialisation Traits</em></h1>
+<p class="lead">With <a href="https://steamcommunity.com/sharedfiles/filedetails/?id=3833201986">Unit Specialisation Traits</a>, a lord who keeps fielding the same unit learns how to use it. Each unit type has one trait with three Tiers. Find a unit to see what its trait gives and how it is earned.</p>
+<p class="lead">Think a bonus doesn't suit a unit? Use the feedback button next to it. Updated 14 December 2026.</p>
+<div class="find"><input id="search" type="search" placeholder="Search a unit, a mod or a bonus" aria-label="Search units">
+<select id="race" aria-label="Race"><option value="">All races</option><option>Albion</option><option>Araby</option><option>Beastmen</option><option>Bretonnia</option><option>Chaos Dwarfs</option><option>Daemons of Chaos</option><option>Dark Elves</option><option>Dread King Legions</option><option>Dwarfs</option><option>Empire</option><option>Fimir</option><option>Gnoblars</option><option>Grand Cathay</option><option>Greenskins</option><option>High Elves</option><option>Khorne</option><option>Kislev</option><option>Legions of Nagash</option><option>Lizardmen</option><option>Marienburg</option><option>Mousillon</option><option>Nippon</option><option>Norsca</option><option>Nurgle</option><option>Ogre Kingdoms</option><option>Skaven</option><option>Slaanesh</option><option>Southern Realms</option><option>Tomb Kings</option><option>Tzeentch</option><option>Vampire Coast</option><option>Vampire Counts</option><option>Warriors of Chaos</option><option>Wood Elves</option><option>Other</option></select>
+<select id="role" aria-label="Unit role"><option value="">All roles</option><option>Artillery</option><option>Chariot</option><option>Flyer</option><option>Flying machine</option><option>Great-weapon infantry</option><option>Melee cavalry</option><option>Melee infantry</option><option>Missile cavalry</option><option>Missile infantry</option><option>Monster</option><option>Monstrous cavalry</option><option>Monstrous infantry</option><option>Shield infantry</option><option>Shock cavalry</option><option>Spear infantry</option><option>War beasts</option><option>War machine</option></select>
+<select id="version" aria-label="Game version"><option value="base">Without SFO</option><option value="sfo">With SFO: Grimhammer III</option></select></div>
+<p class="count" id="count" aria-live="polite">Loading the units…</p>
+<noscript><p class="none">This list needs JavaScript.</p></noscript>
+<ul class="units" id="units"></ul>
+<button class="button" id="more" type="button" hidden>Show more units</button>
+<details class="notes"><summary>How the numbers work</summary>
+<p>A Tier replaces the one before it, so its numbers are totals. The special bonus of Tier 2 stays at Tier 3.</p>
+<p>Mastery helps the lord's whole army, and the Mastery of all his unit traits adds up.</p></details>
+<dialog id="feedback" aria-labelledby="feedback-title"><form method="dialog">
+<h2 id="feedback-title"></h2>
+<label>About<select id="about"></select></label>
+<fieldset><legend>What do you think?</legend>
+<label><input type="radio" name="verdict" value="Doesn't fit the unit" checked> Doesn't fit the unit</label><label><input type="radio" name="verdict" value="Too strong"> Too strong</label><label><input type="radio" name="verdict" value="Too weak"> Too weak</label><label><input type="radio" name="verdict" value="I like it"> I like it</label></fieldset>
+<label>Why, or what would fit better? (optional)<textarea id="why" rows="4" maxlength="600"></textarea></label>
+<p>Feedback goes in the mod's Steam comments. The button copies your text and opens them in a new tab: paste it there and post.</p>
+<p id="copied" role="status"></p>
+<div class="links"><button class="button main" id="send" type="button" data-steam="https://steamcommunity.com/sharedfiles/filedetails/comments/3833201986">Copy and open Steam</button><button class="button" value="close">Close</button></div>
+</form></dialog>
+</main>
+<footer>
+<p>Found a problem? Leave a comment on the mod's Steam page.</p>
+<p>Unofficial fan-made mods. Not affiliated with or endorsed by Creative Assembly, SEGA or Games Workshop. Other mods belong to their authors.</p>
+</footer>
+</div>
+<script src="../traits.js"></script>
+</body>
+</html>

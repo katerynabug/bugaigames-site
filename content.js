@@ -328,6 +328,7 @@ window.SITE_CONTENT = {
       {
         heading: "Site",
         lines: [
+          { text: "Warhammer mods", url: "mods/" },
           { text: "Privacy Policy", url: "privacy.html" },
           { text: "Terms of Service", url: "terms.html" },
           { text: "Faino privacy", url: "faino-privacy.html" },
