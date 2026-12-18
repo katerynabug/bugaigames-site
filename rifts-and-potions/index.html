@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Rifts &amp; Potions: brew potions, send heroes on expeditions | Bugai Games</title>
+<meta name="description" content="An idle game about a potion lab. Brew potions, use them to get heroes past danger on expeditions, and brew again with the ingredients they bring back. In development for PC and Android." />
+<link rel="canonical" href="https://bugaigames.com/rifts-and-potions/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bugai Games" />
+<meta property="og:title" content="Rifts &amp; Potions" />
+<meta property="og:description" content="An idle game about a potion lab. Brew potions, use them to get heroes past danger on expeditions, and brew again with what they bring back." />
+<meta property="og:url" content="https://bugaigames.com/rifts-and-potions/" />
+<meta property="og:image" content="https://bugaigames.com/rifts-and-potions/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="The words Rifts and Potions beside two potion bottles in front of a glowing violet rift" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#0d0b22" />
+<link rel="icon" type="image/png" href="images/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #0d0b22; --bg-2: #15143a; --fg: #f1ede4; --fg-dim: #aaa8c6;
+    --line: rgba(241,237,228,0.14);
+    --cream: #f4e8cd; --gold: #f3b53a; --glow: #58c4ff;
+    --card: #2c3a78; --card-edge: #7089d6; --red: #e0574f; --red-soft: #ff9a91; --green: #9fe28f;
+    --display: 'Cinzel', 'Times New Roman', serif;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+  body { font-family: 'Inter Tight', system-ui, sans-serif; font-size: 18px; line-height: 1.55; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { display: block; max-width: 100%; height: auto; }
+  ul, ol { list-style: none; }
+  ::selection { background: var(--gold); color: var(--bg); }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; border-radius: 4px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 700; color: var(--cream); line-height: 1.12; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  .wrap { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--gold); color: var(--bg); padding: 8px 14px; z-index: 9; }
+  .skip:focus { left: 12px; }
+
+  /* Hero: the rift, with the title on its dark side */
+  .hero { position: relative; overflow: hidden; background: #0d0b22; }
+  .hero-bg { position: absolute; width: 145%; max-width: none; left: -2.7%; top: 50%; transform: translateY(-47%); }
+  .hero::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(13,11,34,0.55) 0, rgba(13,11,34,0) 22%, rgba(13,11,34,0) 62%, var(--bg) 100%), linear-gradient(90deg, rgba(13,11,34,0.94) 0, rgba(13,11,34,0.82) 34%, rgba(13,11,34,0) 66%); }
+  .hero .wrap { position: relative; z-index: 2; }
+  .nav { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .nav a { text-decoration: none; }
+  .brand { display: flex; align-items: center; gap: 12px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
+  .brand-mark { width: 22px; height: 22px; background: var(--fg); border-radius: 4px; position: relative; }
+  .brand-mark::before { content: ""; position: absolute; inset: 4px 5px; background: var(--bg); border-radius: 1px; }
+  .brand-mark::after { content: ""; position: absolute; left: 50%; bottom: 4px; width: 4px; height: 4px; background: var(--gold); border-radius: 50%; transform: translateX(-50%); }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a { padding: 6px 0; border-bottom: 2px solid transparent; }
+  .nav-links a:hover { border-color: var(--gold); }
+  .hero-text { max-width: 600px; padding: 56px 0 150px; }
+  .back { display: inline-block; font-family: var(--mono); font-size: 13px; color: #cfc8f2; text-decoration: none; margin-bottom: 60px; }
+  .back:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  h1 { font-size: clamp(50px, 7vw, 92px); line-height: 1; }
+  .lead { font-size: 22px; line-height: 1.5; margin-top: 30px; max-width: 25em; }
+  .status { display: inline-flex; align-items: center; gap: 12px; margin-top: 34px; font-weight: 500; font-size: 17px; color: var(--cream); }
+  .status::before { content: ""; flex: none; width: 10px; height: 10px; background: var(--gold); transform: rotate(45deg); }
+
+  section { padding: 120px 0 0; }
+  .num { display: flex; align-items: center; gap: 12px; font-family: var(--mono); font-size: 12px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 22px; }
+  .num::before { content: ""; width: 9px; height: 9px; background: var(--gold); }
+  h2 { font-size: clamp(32px, 4vw, 52px); max-width: 20em; }
+  .sub { color: var(--fg-dim); font-size: 20px; max-width: 36em; margin-top: 20px; }
+  .shot { border: 1px solid #4b4a80; border-radius: 6px; }
+
+  /* The two loops */
+  .loop { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.55fr); gap: 56px; align-items: center; margin-top: 64px; }
+  .loop.flip { grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); margin-top: 72px; }
+  .loop h3 { font-size: 30px; }
+  .loop p { margin-top: 16px; }
+
+  /* The fork: two routes drawn the way the game draws its cards */
+  .fork { margin-top: 56px; border-block: 1px solid var(--line); }
+  .route { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 48px; align-items: center; padding: 40px 0; }
+  .route + .route { border-top: 1px solid var(--line); }
+  .route h3 { font-size: 23px; }
+  .route .why { color: var(--fg-dim); font-size: 17px; margin-top: 8px; }
+  .route .total { font-weight: 600; margin-top: 12px; }
+  .good { color: var(--green); } .bad { color: var(--red-soft); }
+  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px; }
+  .node { position: relative; aspect-ratio: 1; background: var(--card) url(images/card-texture.webp) center / cover; border: 2px solid var(--card-edge); border-radius: 4px; padding: 14px 10px 10px; text-align: center; display: flex; flex-direction: column; align-items: center; }
+  .node + .node::before { content: ""; position: absolute; right: calc(100% + 2px); top: 50%; width: 44px; height: 2px; background: #cdd2ea; }
+  .node b { font-family: var(--display); font-weight: 700; font-size: 16px; line-height: 1.2; color: var(--cream); }
+  .node img { width: 46px; height: 46px; margin-top: auto; }
+  .node .gain { font-size: 14px; line-height: 1.3; margin-top: 5px; }
+  .node .secs { margin-top: auto; align-self: flex-start; font-weight: 600; font-size: 14px; color: #ffe08a; }
+  .node.end { background: #57504c; border-color: #8f857c; justify-content: center; }
+  .cards.short .node.end { grid-column: 4; }
+  .cards.short .node.end::before { width: calc(200% + 140px); }
+  .aside { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 40px; }
+
+  /* Potion shelf */
+  .shelf { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 56px; margin-top: 48px; }
+  .potion { display: grid; grid-template-columns: 96px 1fr; gap: 24px; align-items: center; padding: 30px 0; border-top: 1px solid var(--line); }
+  .potion img { height: 136px; width: auto; max-width: 96px; object-fit: contain; justify-self: center; }
+  .potion h3 { font-size: 20px; }
+  .potion p { font-size: 17px; line-height: 1.45; margin-top: 8px; }
+  .potion .mix { color: var(--fg-dim); font-size: 15px; }
+
+  /* Heroes */
+  .heroes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: 52px; }
+  .hero-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border: 1px solid #4b4a80; border-radius: 6px; }
+  .hero-card h3 { font-size: 22px; margin-top: 20px; }
+  .hero-card p { margin-top: 8px; font-size: 17px; line-height: 1.5; color: #cfcde2; }
+
+  /* Places */
+  .places { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 52px; }
+  .place img { width: 100%; border-radius: 6px; }
+  .place h3 { font-size: 30px; margin-top: 26px; }
+  .place p { margin-top: 12px; }
+
+  /* Screens */
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 44px 40px; margin-top: 52px; }
+  .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; }
+  figcaption { margin-top: 14px; font-size: 17px; color: var(--fg-dim); }
+  .cap-note { color: var(--fg-dim); font-size: 16px; margin-top: 28px; }
+
+  /* Status */
+  .now { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 72px; padding-bottom: 120px; }
+  .now .big { font-size: 20px; margin-top: 24px; max-width: 30em; }
+  .mail { display: inline-block; margin-top: 26px; font-size: 22px; font-weight: 600; color: var(--gold); text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .mail:hover { color: var(--cream); }
+  .spec { border-top: 1px solid var(--line); align-self: start; }
+  .spec div { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .spec dt { color: var(--fg-dim); }
+
+  footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 15px; color: var(--fg-dim); }
+  .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
+  footer a { text-underline-offset: 4px; text-decoration-color: var(--line); }
+  footer a:hover { color: var(--fg); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-text > * { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes rise { from { translate: 0 18px; opacity: 0; } to { translate: 0 0; opacity: 1; } }
+  }
+
+  @media (max-width: 1080px) {
+    .route { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+    .shelf { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .heroes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 24px; }
+  }
+  @media (max-width: 860px) {
+    .loop, .loop.flip, .now, .aside { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+    .loop.flip img { order: 2; }
+    .now { gap: 48px; }
+    .places, .shots { grid-template-columns: minmax(0, 1fr); }
+    .hero-bg { width: 230%; left: -60%; top: 0; transform: none; }
+    .hero::before { background: linear-gradient(180deg, rgba(13,11,34,0.6) 0, rgba(13,11,34,0.1) 20%, rgba(13,11,34,0.75) 46%, var(--bg) 74%); }
+    .hero-text { padding-bottom: 40px; }
+  }
+  @media (max-width: 620px) {
+    body { font-size: 17px; }
+    .wrap { padding: 0 20px; }
+    .nav-links { gap: 18px; font-size: 14px; }
+    .brand { font-size: 16px; gap: 9px; }
+    .hero-text { padding-top: 26px; }
+    .back { margin-bottom: 150px; }
+    .lead { font-size: 19px; margin-top: 22px; }
+    .sub, .now .big { font-size: 18px; }
+    section { padding-top: 88px; }
+    .loop { margin-top: 44px; } .loop.flip { margin-top: 56px; }
+    .loop h3, .place h3 { font-size: 26px; }
+    /* Routes run downwards, one card per row */
+    .cards, .cards.short { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+    .node { aspect-ratio: auto; min-height: 68px; flex-direction: row; gap: 12px; text-align: left; padding: 10px 14px; }
+    .node img { width: 40px; height: 40px; margin: 0; order: -1; }
+    .node b { font-size: 16px; }
+    .node .gain { margin: 0 0 0 auto; text-align: right; }
+    .node .secs { margin: 0; align-self: center; }
+    .node.end { justify-content: flex-start; }
+    .cards.short .node.end { grid-column: auto; }
+    .node + .node::before, .cards.short .node.end::before { right: auto; left: 34px; top: auto; bottom: calc(100% + 2px); width: 2px; height: 22px; }
+    .shelf { grid-template-columns: minmax(0, 1fr); margin-top: 36px; }
+    .potion { padding: 24px 0; }
+    .heroes { gap: 32px 14px; }
+    .hero-card h3 { font-size: 18px; margin-top: 14px; }
+    .hero-card p { font-size: 16px; }
+    .spec div { grid-template-columns: 100px 1fr; }
+    .mail { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <img class="hero-bg" src="images/rift-hall.webp" width="1920" height="1080" alt="" />
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="../index.html"><span class="brand-mark" aria-hidden="true"></span>Bugai&nbsp;Games</a>
+      <nav class="nav-links" aria-label="Studio site">
+        <a href="../index.html#work">Games</a>
+        <a href="../index.html#studio">Studio</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </header>
+    <div class="hero-text">
+      <a class="back" href="../index.html#work">&larr; All games</a>
+      <h1>Rifts &amp; Potions</h1>
+      <p class="lead">An idle game about a potion lab. Brew potions, use them to get heroes past danger on expeditions, and brew again with the ingredients the heroes bring back.</p>
+      <p class="status">In development for PC and Android</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap" id="main">
+  <section id="loops" style="padding-top:72px">
+    <p class="num">01 / How it plays</p>
+    <h2>The lab supplies the expeditions. The expeditions supply the lab.</h2>
+
+    <div class="loop">
+      <div>
+        <h3>Brew in the lab</h3>
+        <p>Put a recipe on a cauldron and it keeps brewing for as long as the ingredients last. You start with one cauldron and work up to three.</p>
+        <p>Every recipe counts how often you have brewed it. Reach its goal and you get a lasting bonus, such as a shorter brewing time.</p>
+      </div>
+      <img class="shot" src="images/shot-lab.webp" width="1600" height="900" alt="The lab: three iron cauldrons on glowing blue circles, each brewing a different potion" />
+    </div>
+
+    <div class="loop flip">
+      <img class="shot" src="images/shot-grove.webp" width="1600" height="900" alt="The map of Twilight Grove: cards joined by lines, with a run timer and the Forest Warden on the Overgrown Shrine card" loading="lazy" />
+      <div>
+        <h3>Explore on a map of cards</h3>
+        <p>Each card is something to do at that spot: pick petals, clear a thorny shrine, follow tracks. It takes a few seconds, may give you ingredients or hurt the explorer, and opens the cards behind it. The run ends when the timer does.</p>
+        <p>Play a route yourself once and a hero can repeat it, also while the game is closed. The hero drinks the same potions each time, so the cauldrons have to keep up.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="potions">
+    <p class="num">02 / Why potions matter</p>
+    <h2>The right potion opens a better road.</h2>
+    <p class="sub">A stretch of Twilight Grove is pitch dark. Both of these routes lead to the same shrine on the far side.</p>
+
+    <div class="fork">
+      <div class="route">
+        <div>
+          <h3>With a Noctveil Philter</h3>
+          <p class="why">One Moonshade Petal, ten seconds in the cauldron. It gives Night Vision.</p>
+          <p class="total good">3 seconds, not a scratch</p>
+        </div>
+        <ol class="cards short">
+          <li class="node"><b>Cross the Dark</b><img src="images/effect-night-vision.webp" width="128" height="128" alt="" /><span class="gain">Needs Night Vision</span><span class="secs">3s</span></li>
+          <li class="node end"><b>The Overgrown Shrine</b></li>
+        </ol>
+      </div>
+      <div class="route">
+        <div>
+          <h3>Without it</h3>
+          <p class="why">You feel your way through the thorns. Injuries lower morale, and low morale slows the rest of the run.</p>
+          <p class="total bad">22 seconds, three injuries</p>
+        </div>
+        <ol class="cards">
+          <li class="node"><b>Push Toward the Light</b><img src="images/effect-scratch.webp" width="128" height="128" alt="" /><span class="gain bad">Scratch</span><span class="secs">3s</span></li>
+          <li class="node"><b>Force the Bramble</b><img src="images/effect-wound.webp" width="128" height="128" alt="" /><span class="gain bad">Wound</span><span class="secs">6s</span></li>
+          <li class="node"><b>Scramble Over Roots</b><img src="images/effect-twisted-ankle.webp" width="128" height="128" alt="" /><span class="gain bad">Twisted Ankle</span><span class="secs">13s</span></li>
+          <li class="node end"><b>The Overgrown Shrine</b></li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="aside">
+      <p>Potions have side effects too. The philter irritates the eyes, and irritated eyes cancel the Keen Eye that another card in the Grove asks for. A Cleareye Draught clears them.</p>
+      <p>You can also solve it with the right hero. The Lunar Scout sees in the dark without any potion. Cards never fail on a dice roll, so a plan that works keeps working.</p>
+    </div>
+  </section>
+
+  <section id="shelf">
+    <p class="num">03 / On the shelf</p>
+    <h2>Six of the potions you can brew.</h2>
+    <div class="shelf">
+      <article class="potion"><img src="images/potion-keen-eye.webp" width="179" height="360" alt="" loading="lazy" /><div><h3>Keen Eye Brew</h3><p>Shows tracks and other details you would walk past. Narrows your field of view.</p><p class="mix">Starlight Berry, Glowvine</p></div></article>
+      <article class="potion"><img src="images/potion-noctveil.webp" width="213" height="360" alt="" loading="lazy" /><div><h3>Noctveil Philter</h3><p>Lets you see in the dark, with four side effects to deal with.</p><p class="mix">Moonshade Petal</p></div></article>
+      <article class="potion"><img src="images/potion-cleareye.webp" width="233" height="360" alt="" loading="lazy" /><div><h3>Cleareye Draught</h3><p>Clears irritated eyes, so Keen Eye works again.</p><p class="mix">Glowvine</p></div></article>
+      <article class="potion"><img src="images/potion-glowsap.webp" width="251" height="360" alt="" loading="lazy" /><div><h3>Glowsap Tincture</h3><p>Makes the drinker glow, which pushes back the fog on the map. Cancels Night Vision.</p><p class="mix">Starlight Berry, Glowvine, Moonshade Petal</p></div></article>
+      <article class="potion"><img src="images/potion-feylight.webp" width="201" height="360" alt="" loading="lazy" /><div><h3>Feylight Draught</h3><p>Buys more time in Feylight Hollow, and makes the drinker drowsy.</p><p class="mix">Moonshade Petal, Twilight Lavender</p></div></article>
+      <article class="potion"><img src="images/potion-owl-sight.webp" width="227" height="360" alt="" loading="lazy" /><div><h3>Owl Sight Elixir</h3><p>Night Vision and Keen Eye in one bottle. Narrows your field of view.</p><p class="mix">Firefly Dust, Fairy Wing</p></div></article>
+    </div>
+  </section>
+
+  <section id="heroes">
+    <p class="num">04 / Heroes</p>
+    <h2>Each hero makes a different route easy.</h2>
+    <p class="sub">You begin alone and find heroes on your expeditions. Each one gains levels and learns new skills.</p>
+    <div class="heroes">
+      <article class="hero-card"><img src="images/hero-forest-warden.webp" width="600" height="800" alt="Forest Warden: a green-skinned woman with antlers, leaves and a wooden staff" loading="lazy" /><h3>Forest Warden</h3><p>Knows the shortcuts of Twilight Grove and is 10% faster there.</p></article>
+      <article class="hero-card"><img src="images/hero-lunar-scout.webp" width="600" height="800" alt="Lunar Scout: an owl-winged woman in a white owl hood and violet robes under a full moon" loading="lazy" /><h3>Lunar Scout</h3><p>An owlkin. She has Night Vision from the start, so dark places cost her no potion.</p></article>
+      <article class="hero-card"><img src="images/hero-frost-bloom.webp" width="600" height="800" alt="Frost Bloom: a pale faerie with icy wings holding a frozen flower" loading="lazy" /><h3>Frost Bloom</h3><p>A frost faerie. She never gets drowsy, and gathers 15% more essences.</p></article>
+      <article class="hero-card"><img src="images/hero-palace-thief.webp" width="600" height="800" alt="Palace Thief: a hooded raccoon with a coil of rope at the belt, beside a half-open door" loading="lazy" /><h3>Palace Thief</h3><p>Light-fingered, quiet, and 10% faster in the halls of Feylight Hollow.</p></article>
+    </div>
+  </section>
+
+  <section id="places">
+    <p class="num">05 / Places</p>
+    <h2>Two places to explore in the demo we are building.</h2>
+    <div class="places">
+      <article class="place"><img src="images/twilight-grove.webp" width="1216" height="812" alt="Twilight Grove: bare old trees under a huge violet moon" loading="lazy" /><h3>Twilight Grove</h3><p>A forest where dusk lasts too long. Gather Moonshade Petals, Glowvine and Starlight Berries, and find out why the plants here grow the way they do.</p></article>
+      <article class="place"><img src="images/feylight-hollow.webp" width="1216" height="812" alt="Feylight Hollow: a blue fey palace with glowing clocks and a lit archway in the forest" loading="lazy" /><h3>Feylight Hollow</h3><p>A fey palace in the middle of a feast, and you were not invited. Have the herald announce you or slip in along the back wall, then win over the guests before suspicion runs your time out.</p></article>
+    </div>
+  </section>
+
+  <section id="screens">
+    <p class="num">06 / Screens</p>
+    <h2>From the current build.</h2>
+    <div class="shots">
+      <figure><img class="shot" src="images/shot-recipes.webp" width="1200" height="923" alt="The recipe book on parchment, listing potions with their ingredients, brewing time and bonus" loading="lazy" /><figcaption>The recipe book: what goes in, how long it takes, and the bonus you are working towards.</figcaption></figure>
+      <figure><img class="shot" src="images/shot-dark.webp" width="1600" height="900" alt="The Cross the Dark card outlined in red because it needs Night Vision, next to the open card Push Toward the Light" loading="lazy" /><figcaption>A red frame means something is missing. Here it is Night Vision.</figcaption></figure>
+      <figure><img class="shot" src="images/shot-feast.webp" width="1600" height="900" alt="The feast table of Feylight Hollow from above, with cards along both sides" loading="lazy" /><figcaption>At the long table in Feylight Hollow. Cards with a question mark are still to be found.</figcaption></figure>
+      <figure><img class="shot" src="images/shot-warden.webp" width="1600" height="900" alt="The Forest Warden's own screen with her skill, morale and the rewards of her next levels" loading="lazy" /><figcaption>The Forest Warden's page, with the skills she learns as she levels up.</figcaption></figure>
+    </div>
+    <p class="cap-note">The game is unfinished, so these screens will change.</p>
+  </section>
+
+  <section id="status" class="now">
+    <div>
+      <p class="num">07 / Where it is now</p>
+      <h2>Still being made.</h2>
+      <p class="big">You cannot download or buy Rifts &amp; Potions yet. We are working on a demo with Twilight Grove and Feylight Hollow.</p>
+      <p class="big">If you want to ask us something about it, write to the studio.</p>
+      <a class="mail" href="mailto:hello@bugaigames.com">hello@bugaigames.com</a>
+    </div>
+    <dl class="spec">
+      <div><dt>Kind</dt><dd>Idle game with potion brewing and expeditions</dd></div>
+      <div><dt>Players</dt><dd>One</dd></div>
+      <div><dt>Platforms</dt><dd>PC and Android</dd></div>
+      <div><dt>Engine</dt><dd>Godot</dd></div>
+      <div><dt>Status</dt><dd>In development, no release date yet</dd></div>
+    </dl>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>&copy; 2026 Bugai Games, Lda.</span>
+    <a href="../index.html#work">All games</a>
+  </div>
+</footer>
+</body>
+</html>

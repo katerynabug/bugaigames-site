@@ -102,15 +102,14 @@ window.SITE_CONTENT = {
     sectionNumber: "01",
     sectionLabel: "OUR GAMES",
     title: "Small games, made carefully.",
-    aside: "Two to play today. Three more in the workshop.",
+    aside: "Our Warhammer mods are out now. Two games of our own are on the way.",
   },
 
   /* --------------------------------------------------------------------------
      4. THE GAMES
      --------------------------------------------------------------------------
      Each game is one { ... } block. The list shows them top to bottom.
-     Put the games you can play NOW first (status: "available"), then the ones
-     that are "coming-soon".
+     Put the ones we are working on first, and the ones on hold last.
 
      For each game you can fill in as much or as little as you like. A game with
      only a name + pitch still works — the extra details (about, screenshots,
@@ -122,12 +121,18 @@ window.SITE_CONTENT = {
        italicWord  OPTIONAL one word from the title to show in orange italic
                    (e.g. name "Postal Owl" + italicWord "Owl"). Leave "" for none.
        pitch       one short line shown in the games list.
-       status      "available"  or  "coming-soon".
+       page        OPTIONAL the address of the game's own separate page, e.g.
+                   "faino/". Leave it out and the game gets the standard page,
+                   built from the extra details below.
+       status      "available"    you can get it today (shows the store)
+                   "testing"      in a closed test, not out yet
+                   "coming-soon"  in development
+                   "on-hold"      paused for now
        store       where to get it (only used when available):
                      name  e.g. "Steam" / "Google Play" / "App Store"
                      pre   the small label, e.g. "Available on" / "Get it on"
                      url   the link. Leave "" if you don't have it yet.
-                     icon  "steam"  or  "google-play"  or  "app-store"
+                     icon  "steam"  or  "google-play"  or  "app-store"  or  ""
        keyArt      a tall cover image (shown when you hover the game, and big on
                    the game's own page). Put your file in the images/ folder and
                    write its name here, e.g. "images/timeline-trivia.jpg".
@@ -140,128 +145,74 @@ window.SITE_CONTENT = {
      -------------------------------------------------------------------------- */
   games: [
 
-    /* ---------- GAME 1 (available) ---------- */
+    /* ---------- FAINO ---------- */
+    {
+      slug: "faino",
+      name: "Faino",
+      italicWord: "",
+      page: "faino/",
+      pitch: "Party games for friends: pass one phone around, or share a room with voice chat.",
+      status: "testing",           // change to "available" and fill in the store url at launch
+      store: { name: "Google Play", pre: "Get it on", url: "", icon: "google-play" },
+      keyArt: "faino/card.jpg",
+      meta: { platforms: "Android · iPhone" },
+    },
+
+    /* ---------- RIFTS & POTIONS ---------- */
+    {
+      slug: "rifts-and-potions",
+      name: "Rifts & Potions",
+      italicWord: "",
+      page: "rifts-and-potions/",
+      pitch: "Brew potions and send heroes on expeditions with the right ones in their bags.",
+      status: "coming-soon",
+      store: { name: "", pre: "", url: "", icon: "" },
+      keyArt: "rifts-and-potions/card.jpg",
+      meta: { platforms: "PC · Android" },
+    },
+
+    /* ---------- WARHAMMER MODS ---------- */
+    {
+      slug: "warhammer-mods",
+      name: "Warhammer mods",
+      italicWord: "",
+      page: "mods/",
+      pitch: "Mods for Total War: Warhammer III. Upgrades your units earn, AI lords who learn from defeat, and crash fixes.",
+      status: "available",
+      store: { name: "Workshop", pre: "Free on Steam", url: "", icon: "steam" },
+      keyArt: "images/warhammer-mods.jpg",
+      meta: { platforms: "PC" },
+    },
+
+    /* ---------- TIMELINE TRIVIA (on hold) ---------- */
     {
       slug: "timeline-trivia",
       name: "Timeline Trivia",
       italicWord: "",
-      pitch: "A history guessing game — place the events on the timeline before time runs out.",
-      status: "available",
-      store: { name: "Google Play", pre: "Get it on", url: "", icon: "google-play" },
-      keyArt: "",                 // e.g. "images/timeline-trivia.jpg"
+      pitch: "Which is taller, older or faster? Guess, and learn a fact either way.",
+      status: "on-hold",
+      store: { name: "", pre: "", url: "", icon: "" },
+      keyArt: "images/timeline-trivia.jpg",
       accent1: "#a4ecd0",
       accent2: "#4ad6c0",
 
       // --- the game's own page (all optional) ---
-      tagline: "A history guessing game where every wrong answer still teaches you something.",
+      tagline: "A guessing game where every wrong answer still teaches you something.",
       meta: {
         released:  "",            // e.g. "2026"
-        platforms: "iOS · Android",
+        platforms: "Android · iOS",
         players:   "",            // e.g. "10k players"
         session:   "",            // e.g. "5 minutes"
       },
       about: [
-        "Write a sentence or two about what the game is and how it feels to play.",
-        "Add another paragraph if you like — what makes it special, where the idea came from.",
+        "You see two things: two buildings, two animals, two films. You guess which one is taller, faster or older, and then read a short fact about it.",
+        "The game is on hold while we finish Faino and Rifts & Potions.",
       ],
       pullQuote: "",              // a short highlighted quote, optional
-      screenshots: [             // add { label, img } items, or leave the list empty []
-        // { label: "Title screen", img: "images/tt-shot-1.jpg" },
-      ],
-      press: [                   // reviews / mentions, or leave empty []
-        // { quote: "A lovely little game.", source: "Some Site", note: "4/5" },
-      ],
-      awards: [                  // or leave empty []
-        // { year: "2026", name: "Best Trivia", from: "Some Award" },
-      ],
-      credits: [                 // or leave empty []
-        // { role: "Design · Art", name: "Kate Bugaienko" },
-        // { role: "Development",  name: "Andrii Bugaienko" },
-      ],
-    },
-
-    /* ---------- GAME 2 (available) ---------- */
-    {
-      slug: "game-two",
-      name: "Working title",
-      italicWord: "",
-      pitch: "One line on how it feels to play — not what it is.",
-      status: "available",
-      store: { name: "Steam", pre: "Available on", url: "", icon: "steam" },
-      keyArt: "",
-      accent1: "#ffd2b8",
-      accent2: "#ff6a3d",
-      tagline: "",
-      meta: { released: "", platforms: "", players: "", session: "" },
-      about: [],
-      pullQuote: "",
-      screenshots: [],
-      press: [],
-      awards: [],
-      credits: [],
-    },
-
-    /* ---------- GAME 3 (coming soon) ---------- */
-    {
-      slug: "project-three",
-      name: "In development",
-      italicWord: "",
-      pitch: "One line on how it feels to play.",
-      status: "coming-soon",
-      store: { name: "", pre: "", url: "", icon: "steam" },
-      keyArt: "",
-      accent1: "#d6c0ff",
-      accent2: "#a08aff",
-      tagline: "",
-      meta: { released: "", platforms: "", players: "", session: "" },
-      about: [],
-      pullQuote: "",
-      screenshots: [],
-      press: [],
-      awards: [],
-      credits: [],
-    },
-
-    /* ---------- GAME 4 (coming soon) ---------- */
-    {
-      slug: "project-four",
-      name: "In development",
-      italicWord: "",
-      pitch: "One line on how it feels to play.",
-      status: "coming-soon",
-      store: { name: "", pre: "", url: "", icon: "steam" },
-      keyArt: "",
-      accent1: "#a8d8ff",
-      accent2: "#4a8ed6",
-      tagline: "",
-      meta: { released: "", platforms: "", players: "", session: "" },
-      about: [],
-      pullQuote: "",
-      screenshots: [],
-      press: [],
-      awards: [],
-      credits: [],
-    },
-
-    /* ---------- GAME 5 (coming soon) ---------- */
-    {
-      slug: "project-five",
-      name: "In development",
-      italicWord: "",
-      pitch: "One line on how it feels to play.",
-      status: "coming-soon",
-      store: { name: "", pre: "", url: "", icon: "steam" },
-      keyArt: "",
-      accent1: "#ffeec2",
-      accent2: "#f5c068",
-      tagline: "",
-      meta: { released: "", platforms: "", players: "", session: "" },
-      about: [],
-      pullQuote: "",
-      screenshots: [],
-      press: [],
-      awards: [],
-      credits: [],
+      screenshots: [],           // add { label: "Title screen", img: "images/tt-shot-1.jpg" } items
+      press: [],                 // add { quote: "...", source: "Some Site", note: "4/5" } items
+      awards: [],                // add { year: "2026", name: "...", from: "..." } items
+      credits: [],               // add { role: "Design · Art", name: "..." } items
     },
 
   ],
@@ -347,7 +298,7 @@ window.SITE_CONTENT = {
       {
         heading: "Elsewhere",
         lines: [
-          { text: "Reddit", url: "" },
+          { text: "Reddit", url: "https://www.reddit.com/user/BugaiGames/" },
           { text: "Google Play", url: "" },
           { text: "Steam", url: "" },
         ],

@@ -26,13 +26,12 @@
   body {
     font-family: 'Inter Tight', system-ui, sans-serif;
     overflow-x: hidden;
-    cursor: none;
     -webkit-font-smoothing: antialiased;
     line-height: 1.4;
     letter-spacing: -0.01em;
   }
-  a { color: inherit; text-decoration: none; cursor: none; }
-  button { font: inherit; color: inherit; background: none; border: 0; cursor: none; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   ::selection { background: var(--accent); color: var(--bg); }
   em, .serif { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
   .mono { font-family: 'JetBrains Mono', monospace; }
@@ -80,21 +79,18 @@
     background-size: cover, 220px 220px;
     z-index: 2; pointer-events: none;
   }
-  .blob {
-    position: absolute; border-radius: 50%; filter: blur(110px);
-    opacity: 0.55; will-change: transform;
-    transition: transform 0.9s cubic-bezier(.22,.61,.36,1);
-  }
-  .blob-1 { width: 720px; height: 720px; background: #2c4cff; top: -200px; left: -200px; }
-  .blob-2 { width: 640px; height: 640px; background: #ff5e3a; top: 20%; right: -160px; }
-  .blob-3 { width: 580px; height: 580px; background: #7a3dff; bottom: -180px; left: 30%; }
-  .blob-4 { width: 480px; height: 480px; background: #3dffe0; top: 60%; left: -100px; opacity: 0.35; }
-  .blob-5 { width: 540px; height: 540px; background: #ffd83d; top: 110%; right: 10%; opacity: 0.32; }
-  .blob-6 { width: 420px; height: 420px; background: #ff3d8e; top: 180%; left: -120px; opacity: 0.4; }
-  .blob-7 { width: 600px; height: 600px; background: #3dff7a; top: 240%; right: -180px; opacity: 0.3; }
-  .blob-8 { width: 500px; height: 500px; background: #ff8a3d; top: 320%; left: 40%; opacity: 0.32; }
-  .blob-9 { width: 460px; height: 460px; background: #6c8cff; top: 400%; right: 20%; opacity: 0.35; }
-  .blob-inner { position: absolute; inset: 0; border-radius: 50%; background: inherit; animation: drift1 28s ease-in-out infinite; }
+  /* The glow is a gradient, not filter: blur(): a blur is redrawn on every frame the blob moves. */
+  .blob { position: absolute; opacity: 0.55; will-change: transform; }
+  .blob-1 { width: 720px; height: 720px; --c: #2c4cff; top: -200px; left: -200px; }
+  .blob-2 { width: 640px; height: 640px; --c: #ff5e3a; top: 20%; right: -160px; }
+  .blob-3 { width: 580px; height: 580px; --c: #7a3dff; bottom: -180px; left: 30%; }
+  .blob-4 { width: 480px; height: 480px; --c: #3dffe0; top: 60%; left: -100px; opacity: 0.35; }
+  .blob-5 { width: 540px; height: 540px; --c: #ffd83d; top: 110%; right: 10%; opacity: 0.32; }
+  .blob-6 { width: 420px; height: 420px; --c: #ff3d8e; top: 180%; left: -120px; opacity: 0.4; }
+  .blob-7 { width: 600px; height: 600px; --c: #3dff7a; top: 240%; right: -180px; opacity: 0.3; }
+  .blob-8 { width: 500px; height: 500px; --c: #ff8a3d; top: 320%; left: 40%; opacity: 0.32; }
+  .blob-9 { width: 460px; height: 460px; --c: #6c8cff; top: 400%; right: 20%; opacity: 0.35; }
+  .blob-inner { position: absolute; inset: -150px; background: radial-gradient(closest-side, var(--c), color-mix(in srgb, var(--c) 82%, transparent) 35%, color-mix(in srgb, var(--c) 42%, transparent) 60%, color-mix(in srgb, var(--c) 12%, transparent) 82%, transparent); animation: drift1 28s ease-in-out infinite; }
   .blob-2 .blob-inner { animation: drift2 34s ease-in-out infinite; animation-delay: -8s; }
   .blob-3 .blob-inner { animation: drift3 30s ease-in-out infinite; animation-delay: -14s; }
   .blob-4 .blob-inner { animation: drift1 36s ease-in-out infinite reverse; animation-delay: -20s; }
@@ -106,25 +102,7 @@
   @keyframes drift1 { 0%,100% { transform: translate(0,0) scale(1);} 33%{transform: translate(150px,100px) scale(1.15);} 66%{transform: translate(-80px,200px) scale(0.9);} }
   @keyframes drift2 { 0%,100% { transform: translate(0,0) scale(1);} 50%{transform: translate(-200px,80px) scale(1.1);} }
   @keyframes drift3 { 0%,100% { transform: translate(0,0) scale(1);} 25%{transform: translate(120px,-100px) scale(0.95);} 75%{transform: translate(-100px,60px) scale(1.2);} }
-
-  /* ============================================================ */
-  /* Cursor                                                        */
-  /* ============================================================ */
-  .cursor {
-    position: fixed; top: 0; left: 0; width: 28px; height: 28px;
-    background: #c8b8ff; opacity: 0.85; border-radius: 50%;
-    pointer-events: none; z-index: 9999;
-    transform: translate(-50%, -50%); mix-blend-mode: difference;
-    transition: width .35s cubic-bezier(.2,.8,.2,1), height .35s cubic-bezier(.2,.8,.2,1), background .35s ease;
-    display: flex; align-items: center; justify-content: center; overflow: hidden;
-  }
-  .cursor-label {
-    font-family: 'Inter Tight', sans-serif; font-size: 12px; font-weight: 500;
-    letter-spacing: 0.02em; color: var(--bg); text-transform: uppercase;
-    opacity: 0; transition: opacity .25s ease .05s; white-space: nowrap; pointer-events: none;
-  }
-  .cursor.expanded { width: 128px; height: 128px; background: var(--accent); mix-blend-mode: normal; }
-  .cursor.expanded .cursor-label { opacity: 1; color: var(--bg); }
+  @media (prefers-reduced-motion: reduce) { .blob-inner { animation: none; } }
 
   .contact-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; overflow: hidden; }
   .greet {
@@ -134,11 +112,6 @@
   }
   footer#contact { position: relative; }
   footer#contact > .wrap { position: relative; z-index: 2; }
-  @media (pointer: coarse) {
-    body { cursor: auto; }
-    a, button { cursor: pointer; }
-    .cursor, .trail { display: none; }
-  }
 
   /* ============================================================ */
   /* Layout                                                        */
@@ -243,7 +216,7 @@
   .game-desc { color: var(--fg-dim); font-size: 14px; line-height: 1.5; max-width: 36ch; }
   @media(max-width:899px){ .game-desc { display: none; } }
   .game-meta { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-dim); display: flex; flex-direction: column; gap: 4px; }
-  @media(max-width:899px){ .game-meta { display: none; } }
+  @media(max-width:899px){ .game { row-gap: 6px !important; } .game-num, .game-cta { grid-row: 1 / span 2; } .game-meta { grid-column: 2; grid-row: 2; } .game-meta strong { display: none; } }
   .game-meta strong { color: var(--fg); font-weight: 500; }
 
   .game-cta { display: inline-flex; align-items: center; gap: 14px; padding: 16px 26px 16px 22px; min-height: 64px; border-radius: 999px; border: 1px solid var(--line); background: rgba(241,237,228,0.04); font-size: 15px; font-weight: 500; letter-spacing: -0.005em; line-height: 1; white-space: nowrap; color: var(--fg); transition: background .3s, border-color .3s, color .3s, transform .4s cubic-bezier(.2,.8,.2,1); }
@@ -255,6 +228,7 @@
   .game:hover .game-cta { background: var(--accent); border-color: var(--accent); color: var(--bg); }
   .game:hover .game-cta .store-glyph { color: var(--bg); }
   .game:hover .game-cta .store-pre { color: rgba(10,14,31,0.65); }
+  .game-cta .status-dot { width: 8px; height: 8px; margin: 0 9px; border-radius: 50%; border: 2px solid currentColor; flex-shrink: 0; }
   .game-cta.coming { background: transparent; color: var(--fg-dim); }
   .game-cta.coming .store-glyph { opacity: 0.55; }
   .game:hover .game-cta.coming { color: var(--bg); }
@@ -265,9 +239,10 @@
   }
 
   /* Hover preview card */
-  .preview { position: fixed; pointer-events: none; z-index: 50; width: 280px; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; transform: translate(-50%, -50%) scale(0.9); opacity: 0; transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1); box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6); background: var(--bg-2); }
-  .preview.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-  .preview .prop { position: absolute; inset: 0; opacity: 0; transition: opacity .25s ease; }
+  .preview { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 50; width: 240px; aspect-ratio: 3/4; border-radius: 16px; overflow: hidden; opacity: 0; visibility: hidden; transition: opacity .12s ease, visibility 0s linear .12s; will-change: transform; box-shadow: 0 30px 80px -20px rgba(0,0,0,0.6); background: var(--bg-2); }
+  .preview.show { opacity: 1; visibility: visible; transition: opacity .12s ease; }
+  @media (hover: none) { .preview { display: none; } }
+  .preview .prop { position: absolute; inset: 0; opacity: 0; }
   .preview .prop.active { opacity: 1; }
   .preview .prop .ph, .preview .prop img.media { border-radius: 0; }
 
@@ -316,10 +291,9 @@
   .footer-col p { color: var(--fg-dim); }
   .footer-bottom { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; padding-top: 32px; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-dim); text-transform: uppercase; letter-spacing: 0.06em; }
 
-  /* Click ripple + cursor trail */
+  /* Click ripple */
   .ripple { position: fixed; pointer-events: none; z-index: 9998; width: 8px; height: 8px; border-radius: 50%; border: 2px solid var(--accent); transform: translate(-50%, -50%) scale(1); animation: ripple 0.9s cubic-bezier(.2,.8,.2,1) forwards; mix-blend-mode: screen; }
   @keyframes ripple { 0% { width: 8px; height: 8px; opacity: 1; border-width: 2px; } 100% { width: 320px; height: 320px; opacity: 0; border-width: 1px; } }
-  .trail { position: fixed; pointer-events: none; z-index: 9997; width: 10px; height: 10px; border-radius: 50%; background: #c8b8ff; transform: translate(-50%, -50%); opacity: 0; transition: opacity .9s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
 
   .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .9s cubic-bezier(.2,.8,.2,1); }
   .reveal.in { opacity: 1; transform: none; }
@@ -377,7 +351,7 @@
     .studio-spread { gap: 48px; }
     .founder.f1, .founder.f2 { padding: 0 !important; margin-top: 0 !important; }
     .founder-photo { max-width: 100%; }
-    .footer-cta { font-size: clamp(36px, 10vw, 56px); margin-bottom: 64px; }
+    .footer-cta { font-size: clamp(24px, 8.6vw, 56px); margin-bottom: 64px; }
     .footer-grid { gap: 28px; padding-bottom: 48px; }
     .footer-col h4 { margin-bottom: 8px; }
     .preview { display: none !important; }
@@ -425,25 +399,22 @@
   <div class="blob blob-9"><div class="blob-inner"></div></div>
 </div>
 
-<!-- Cursor -->
-<div class="cursor" id="cursor"><span class="cursor-label" id="cursorLabel"></span></div>
-
 <!-- Hover preview card (filled from content.js) -->
 <div class="preview" id="preview"></div>
 
 <!-- NAV -->
 <nav class="nav">
-  <a href="#top" class="brand" data-cursor-label="HOME">
+  <a href="#top" class="brand">
     <span class="brand-mark"></span>
     <span id="brandName">Bugai&nbsp;Games</span>
   </a>
   <div class="nav-mid">
-    <a href="#work" data-cursor-label="VIEW">Games</a>
-    <a href="#studio" data-cursor-label="VIEW">Studio</a>
-    <a href="#contact" data-cursor-label="VIEW">Contact</a>
+    <a href="#work">Games</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Contact</a>
   </div>
   <div class="nav-right">
-    <a href="#contact" class="inline-btn alt nav-cta" data-cursor-label="HELLO">Say hi <span class="ib-arrow">↗</span></a>
+    <a href="#contact" class="inline-btn alt nav-cta">Say hi <span class="ib-arrow">↗</span></a>
   </div>
 </nav>
 
@@ -518,7 +489,7 @@
   }
   function heroBtn(btn, alt){
     if (!btn || !btn.label) return '';
-    return '<a href="' + escAttr(btn.href || '#') + '" class="inline-btn ' + (alt ? 'alt' : '') + '" data-cursor-label="' + (alt ? 'HELLO' : 'VIEW') + '">' + esc(btn.label) + ' <span class="ib-arrow">↗</span></a>';
+    return '<a href="' + escAttr(btn.href || '#') + '" class="inline-btn ' + (alt ? 'alt' : '') + '">' + esc(btn.label) + ' <span class="ib-arrow">↗</span></a>';
   }
 
   var STORE_ICONS = {
@@ -582,17 +553,24 @@
     '<h2 class="section-title">' + esc(gs.title || '') + '</h2>' +
     '<p class="section-aside">' + esc(gs.aside || '') + '</p>';
 
+  // What each status in content.js says: under the platforms, and on the button.
+  var STATUS = {
+    'available':   { label: 'Available now' },
+    'testing':     { label: 'In closed test', pre: 'Not out yet', name: 'In testing' },
+    'coming-soon': { label: 'In development', pre: 'Coming soon', name: 'In development' },
+    'on-hold':     { label: 'On hold',        pre: 'For now',     name: 'On hold' }
+  };
   var games = C.games || [];
   var total = games.length;
   document.getElementById('gamesList').innerHTML = games.map(function(g, i){
     var num = String(total - i).padStart(2, '0');
-    var href = 'game.html?game=' + encodeURIComponent(g.slug || '');
-    var statusLabel = (g.status === 'coming-soon') ? 'In development' : 'Available now';
+    var href = g.page || ('game.html?game=' + encodeURIComponent(g.slug || ''));
+    var status = STATUS[g.status] || STATUS['available'];
     var st = g.store || {};
     var cta;
-    if (g.status === 'coming-soon') {
-      cta = '<span class="game-cta coming"><span class="store-glyph">' + storeIcon(st.icon) + '</span>' +
-            '<span class="store-label"><span class="store-pre">Coming soon</span><span class="store-name">In development</span></span></span>';
+    if (status.name) {
+      cta = '<span class="game-cta coming">' + (st.icon ? '<span class="store-glyph">' + storeIcon(st.icon) + '</span>' : '<span class="status-dot"></span>') +
+            '<span class="store-label"><span class="store-pre">' + status.pre + '</span><span class="store-name">' + status.name + '</span></span></span>';
     } else {
       cta = '<span class="game-cta"><span class="store-glyph">' + storeIcon(st.icon) + '</span>' +
             '<span class="store-label"><span class="store-pre">' + esc(st.pre || 'Available on') + '</span>' +
@@ -603,7 +581,7 @@
       '<span class="game-num">→ ' + num + '</span>' +
       '<h3 class="game-name">' + titleHTML(g.name, g.italicWord) + '</h3>' +
       '<p class="game-desc">' + esc(g.pitch || '') + '</p>' +
-      '<div class="game-meta"><strong>' + esc(platforms || '—') + '</strong><span>' + statusLabel + '</span></div>' +
+      '<div class="game-meta"><strong>' + esc(platforms || '—') + '</strong><span>' + status.label + '</span></div>' +
       cta + '</a>';
   }).join('');
 
@@ -635,7 +613,7 @@
     '<h2 class="section-title">' + titleHTML(cs.title, cs.titleItalicWord) + '</h2>' +
     '<p class="section-aside">' + esc(cs.aside || '') + '</p>';
   document.getElementById('footerCta').innerHTML =
-    '<a href="mailto:' + escAttr(email) + '" data-cursor-label="EMAIL">' + esc(email) + ' <em>↗</em></a>';
+    '<a href="mailto:' + escAttr(email) + '">' + esc(email) + ' <em>↗</em></a>';
   document.getElementById('footerGrid').innerHTML = (cs.columns || []).map(function(col){
     var lines = (col.lines || []).map(function(l){
       var text = (l.text === 'EMAIL') ? email : l.text;
@@ -654,25 +632,15 @@
   /* Behaviors                                                     */
   /* ============================================================ */
 
-  /* Cursor + reactive background */
+  /* Reactive background + the game pictures */
   (function(){
-    var cur = document.getElementById('cursor');
-    var lbl = document.getElementById('cursorLabel');
-    var preview = document.getElementById('preview');
     var blobs = document.querySelectorAll('.blob');
     var heroProps = document.querySelectorAll('.hero-float');
     var depths = [0.45, -0.65, 0.55, -0.35];
-
-    var TRAIL_N = 8, trailEls = [];
-    for (var i = 0; i < TRAIL_N; i++){
-      var t = document.createElement('div');
-      t.className = 'trail';
-      t.style.width = t.style.height = (20 - i * 1.6) + 'px';
-      document.body.appendChild(t);
-      trailEls.push({ el: t, x: innerWidth/2, y: innerHeight/2 });
-    }
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     addEventListener('mousedown', function(e){
+      if (still) return;
       [0, 0.08].forEach(function(delay, k){
         var r = document.createElement('div');
         r.className = 'ripple'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
@@ -681,35 +649,19 @@
       });
     });
 
-    var moving = false, moveTimer = 0;
-    var mx = innerWidth/2, my = innerHeight/2, cx = mx, cy = my, px = mx, py = my;
+    var mx = innerWidth/2, my = innerHeight/2;
     var nx = 0, ny = 0, lnx = 0, lny = 0, scrollY = 0, lScrollY = 0;
-
     addEventListener('mousemove', function(e){
       mx = e.clientX; my = e.clientY;
       nx = (mx / innerWidth - 0.5) * 2; ny = (my / innerHeight - 0.5) * 2;
-      moving = true; clearTimeout(moveTimer); moveTimer = setTimeout(function(){ moving = false; }, 80);
-    });
+    }, { passive: true });
     addEventListener('scroll', function(){ scrollY = window.scrollY; }, { passive: true });
 
     function tick(){
-      cx += (mx - cx) * 0.22; cy += (my - cy) * 0.22;
-      px += (mx - px) * 0.12; py += (my - py) * 0.12;
-      cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px) translate(-50%, -50%)';
-      preview.style.left = px + 'px'; preview.style.top = py + 'px';
-
-      var prevX = mx, prevY = my;
-      for (var i = 0; i < trailEls.length; i++){
-        var tr = trailEls[i], ease = 0.32 - i * 0.025;
-        tr.x += (prevX - tr.x) * ease; tr.y += (prevY - tr.y) * ease;
-        tr.el.style.transform = 'translate(' + tr.x + 'px,' + tr.y + 'px) translate(-50%, -50%)';
-        tr.el.style.opacity = moving ? (0.5 - i * 0.05) : 0;
-        prevX = tr.x; prevY = tr.y;
-      }
-
-      lnx += (nx - lnx) * 0.11; lny += (ny - lny) * 0.11; lScrollY += (scrollY - lScrollY) * 0.08;
+      lnx += (nx - lnx) * 0.05; lny += (ny - lny) * 0.05; lScrollY += (scrollY - lScrollY) * 0.08;
       var tnow = performance.now();
       heroProps.forEach(function(el){
+        if (!el.isConnected) return;
         var r = el.getBoundingClientRect();
         var dx = mx - (r.left + r.width / 2), dy = my - (r.top + r.height / 2);
         var strength = Math.max(0, 1 - Math.hypot(dx, dy) / 320);
@@ -730,24 +682,40 @@
       });
       requestAnimationFrame(tick);
     }
-    tick();
+    if (!still) tick();
 
-    document.querySelectorAll('[data-cursor-label]').forEach(function(el){
-      el.addEventListener('mouseenter', function(){ cur.classList.add('expanded'); lbl.textContent = el.dataset.cursorLabel; });
-      el.addEventListener('mouseleave', function(){ cur.classList.remove('expanded'); lbl.textContent = ''; });
-    });
-
+    // The picture of a game sits beside the pointer, only while the pointer is on that game's row.
+    var preview = document.getElementById('preview');
     var propEls = preview.querySelectorAll('.prop');
-    document.querySelectorAll('[data-preview]').forEach(function(el){
-      el.addEventListener('mouseenter', function(){
-        var key = el.dataset.preview, any = false;
-        propEls.forEach(function(p){ var m = p.dataset.prop === key; p.classList.toggle('active', m); if (m) any = true; });
-        preview.classList.toggle('show', any);
-      });
-      el.addEventListener('mouseleave', function(){
-        preview.classList.remove('show'); propEls.forEach(function(p){ p.classList.remove('active'); });
-      });
-    });
+    var shownKey = null;
+    function showPreview(key){
+      if (key === shownKey) return;
+      shownKey = key;
+      propEls.forEach(function(p){ p.classList.toggle('active', p.dataset.prop === key); });
+      preview.classList.toggle('show', !!key);
+    }
+    function hidePreview(){ shownKey = null; preview.classList.remove('show'); }
+    function placePreview(){
+      var w = preview.offsetWidth, h = preview.offsetHeight, gap = 24;
+      var x = mx + gap; if (x + w > innerWidth - 12) x = mx - gap - w;
+      var y = Math.max(12, Math.min(innerHeight - h - 12, my - h / 2));
+      preview.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+    }
+    function previewAt(target){
+      var row = target && target.closest ? target.closest('[data-preview]') : null;
+      if (!row) { hidePreview(); return; }
+      placePreview(); showPreview(row.dataset.preview);
+    }
+    addEventListener('pointermove', function(e){
+      if (e.pointerType !== 'mouse') { hidePreview(); return; }
+      mx = e.clientX; my = e.clientY; previewAt(e.target);
+    }, { passive: true });
+    // Scrolling moves the rows under a pointer that stands still.
+    addEventListener('scroll', function(){ if (shownKey) previewAt(document.elementFromPoint(mx, my)); }, { passive: true });
+    document.documentElement.addEventListener('mouseleave', hidePreview);
+    addEventListener('blur', hidePreview);
+    addEventListener('pagehide', hidePreview);
+    document.addEventListener('visibilitychange', hidePreview);
 
     // Contact-section greeting trail
     var contact = document.getElementById('contact');
@@ -812,9 +780,11 @@
     var lastY = window.scrollY, v = 0, lv = 0;
     addEventListener('scroll', function(){ v = window.scrollY - lastY; lastY = window.scrollY; }, { passive: true });
     (function tick(){
-      lv += (v - lv) * 0.18; v *= 0.9;
-      targets.forEach(function(el){ el.style.transform = 'skewY(' + (Math.max(-6, Math.min(6, lv * 0.18)) * 0.3) + 'deg) translateY(' + (lv * 0.06) + 'px)'; });
       requestAnimationFrame(tick);
+      if (!v && !lv) return;
+      lv += (v - lv) * 0.18; v *= 0.9;
+      if (Math.abs(v) < 0.05 && Math.abs(lv) < 0.05) v = lv = 0;
+      targets.forEach(function(el){ el.style.transform = 'skewY(' + (Math.max(-6, Math.min(6, lv * 0.18)) * 0.3) + 'deg) translateY(' + (lv * 0.06) + 'px)'; });
     })();
   })();
 
