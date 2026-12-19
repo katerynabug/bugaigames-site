@@ -4,8 +4,19 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script src="language.js"></script>
-<title>Bugai Games</title>
-<meta name="description" id="metaDesc" content="" />
+<title>Bugai Games — an independent studio on the coast of Portugal</title>
+<meta name="description" id="metaDesc" content="Bugai Games is an independent studio on the Atlantic coast of Portugal. We design, build, and ship original games in Unity and Godot." />
+<!-- Link previews (WhatsApp, Telegram, Facebook...) read these tags, not content.js: change them together with pageTitle / pageDescription. -->
+<link rel="canonical" href="https://bugaigames.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Bugai Games" />
+<meta property="og:url" content="https://bugaigames.com/" />
+<meta property="og:title" content="Bugai Games — an independent studio on the coast of Portugal" />
+<meta property="og:description" content="Bugai Games is an independent studio on the Atlantic coast of Portugal. We design, build, and ship original games in Unity and Godot." />
+<meta property="og:image" content="https://bugaigames.com/images/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="alternate" hreflang="en" href="https://bugaigames.com/" />
 <link rel="alternate" hreflang="uk" href="https://bugaigames.com/uk/" />
 <link rel="alternate" hreflang="x-default" href="https://bugaigames.com/" />
@@ -132,6 +143,10 @@
   @media(min-width:1440px){ .nav { padding: 32px 80px; } }
   .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 17px; letter-spacing: -0.02em; }
   .brand-mark { flex: none; width: 36px; height: 36px; background: url(images/logo.webp) center / contain no-repeat; }
+  .nav::before { content: ""; position: absolute; inset: 0; z-index: -1; background: rgba(10,14,31,0.72); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-bottom: 1px solid var(--line); opacity: 0; transition: opacity .3s ease; }
+  .nav.scrolled::before { opacity: 1; }
+  .nav { transition: padding .3s ease; }
+  .nav.scrolled { padding-top: 16px; padding-bottom: 16px; }
   .nav-mid { display: none; gap: 32px; font-size: 14px; }
   @media(min-width:768px){ .nav-mid { display: flex; } }
   .nav-mid a { color: var(--fg-dim); transition: color .25s; }
@@ -308,6 +323,8 @@
 
   /* Loader */
   .loader { position: fixed; inset: 0; z-index: 10000; background: var(--bg); display: grid; place-items: center; transition: opacity .55s ease .15s, visibility 0s linear .8s; }
+  body:not(.loading-slow) .loader { transition: none; }
+  body:not(.loading-slow) .loader .v-mark { visibility: hidden; }
   body.loaded .loader { opacity: 0; visibility: hidden; pointer-events: none; }
   @keyframes loaderSpin { to { transform: rotate(360deg); } }
   .v-mark { display: grid; justify-items: center; gap: 18px; }
@@ -601,6 +618,11 @@
 
   /* ---------- studio ---------- */
   var ss = C.studioSection || {};
+  if (ss.show === false) {
+    document.getElementById('studio').remove();
+    var studioLink = document.querySelector('.nav-mid a[href="#studio"]');
+    if (studioLink) studioLink.remove();
+  } else {
   document.getElementById('studioHead').innerHTML =
     '<div class="section-num"><span class="square"></span>' + esc(ss.sectionNumber || '02') + ' / ' + esc(ss.sectionLabel || 'THE STUDIO') + '</div>' +
     '<h2 class="section-title">' + esc(ss.title || '') + '</h2>' +
@@ -613,6 +635,7 @@
       '<figcaption><h3 class="founder-name">' + esc(f.name) + '</h3><p class="founder-role">' + esc(f.role) + '</p></figcaption>' +
       '</figure>';
   }).join('');
+  }
 
   /* ---------- contact / footer ---------- */
   var cs = C.contactSection || {};
@@ -797,17 +820,34 @@
     })();
   })();
 
-  /* Loader */
+  /* Loader: shown only if the page is still loading after 0.4 s (a slow first visit), with real progress:
+     the fonts and the pictures at the top of the page. Never on a return visit in the same browser session. */
   (function(){
     var pcts = document.querySelectorAll('.loader-pct');
-    var root = document.documentElement, v = 0;
-    var t = setInterval(function(){
-      v = Math.min(100, v + Math.random() * 9 + 3);
+    var root = document.documentElement, body = document.body;
+    var seen = false;
+    try { seen = sessionStorage.getItem('bugaiSeen') === '1'; sessionStorage.setItem('bugaiSeen', '1'); } catch (e) {}
+    var waits = [document.fonts ? document.fonts.ready : Promise.resolve()];
+    document.querySelectorAll('.hero img').forEach(function(img){
+      waits.push(img.complete ? Promise.resolve() : new Promise(function(r){ img.addEventListener('load', r); img.addEventListener('error', r); }));
+    });
+    var done = 0, finished = false;
+    function show(v){
       var s = String(Math.floor(v)).padStart(2, '0');
       pcts.forEach(function(el){ el.textContent = s; });
       root.style.setProperty('--pct', (v / 100).toFixed(3));
-      if (v >= 100){ clearInterval(t); setTimeout(function(){ document.body.classList.add('loaded'); }, 380); }
-    }, 110);
+    }
+    function finish(){ if (finished) return; finished = true; show(100); body.classList.add('loaded'); }
+    waits.forEach(function(w){ w.then(function(){ done++; show(done / waits.length * 100); if (done === waits.length) finish(); }); });
+    if (!seen) setTimeout(function(){ if (!finished) body.classList.add('loading-slow'); }, 400);
+    setTimeout(finish, 8000);   // never keep the page hidden longer than this
+  })();
+
+  /* Top bar: dark backing once the page has scrolled */
+  (function(){
+    var nav = document.querySelector('.nav');
+    function upd(){ nav.classList.toggle('scrolled', window.scrollY > 24); }
+    window.addEventListener('scroll', upd, { passive: true }); upd();
   })();
 
   /* Live clock */

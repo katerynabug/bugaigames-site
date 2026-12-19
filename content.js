@@ -228,6 +228,7 @@ window.SITE_CONTENT = {
      Portraits look best in a tall 3:4 shape (e.g. 900 x 1200 pixels).
      -------------------------------------------------------------------------- */
   studioSection: {
+    show: false,                 // hidden until the founder photos are ready: change to true to bring it back
     sectionNumber: "02",
     sectionLabel: "THE STUDIO",
     title: "Two people, one studio — plenty of opinions.",
@@ -261,7 +262,7 @@ window.SITE_CONTENT = {
      6. CONTACT SECTION (the footer)
      -------------------------------------------------------------------------- */
   contactSection: {
-    sectionNumber: "03",
+    sectionNumber: "02",         // "03" again when the studio section is shown
     sectionLabel: "CONTACT",
     title: "Got a game idea? Or a publishing offer?",
     // OPTIONAL: one word from the title to show in orange italic. Leave "" for none.
@@ -288,7 +289,6 @@ window.SITE_CONTENT = {
           { text: "Faino privacy", url: "faino-privacy.html" },
           { text: "Faino terms", url: "faino-terms.html" },
           { text: "Faino: delete account", url: "faino-delete-account.html" },
-          { text: "Press kit", url: "" },
         ],
       },
       {
@@ -302,8 +302,6 @@ window.SITE_CONTENT = {
         heading: "Elsewhere",
         lines: [
           { text: "Reddit", url: "https://www.reddit.com/user/BugaiGames/" },
-          { text: "Google Play", url: "" },
-          { text: "Steam", url: "" },
         ],
       },
     ],

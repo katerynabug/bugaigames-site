@@ -101,6 +101,7 @@ window.SITE_CONTENT = {
     },
   ],
   studioSection: {
+    show: false,
     sectionNumber: "02",
     sectionLabel: "СТУДІЯ",
     title: "Двоє людей, одна студія і безліч думок.",
@@ -124,7 +125,7 @@ window.SITE_CONTENT = {
     ],
   },
   contactSection: {
-    sectionNumber: "03",
+    sectionNumber: "02",
     sectionLabel: "КОНТАКТИ",
     title: "Є ідея для гри? Чи пропозиція від видавця?",
     titleItalicWord: "ідея",
@@ -146,7 +147,6 @@ window.SITE_CONTENT = {
           { text: "Faino: приватність (англ.)", url: "../faino-privacy.html" },
           { text: "Faino: умови (англ.)", url: "../faino-terms.html" },
           { text: "Faino: видалити акаунт (англ.)", url: "../faino-delete-account.html" },
-          { text: "Матеріали для преси", url: "" },
         ],
       },
       {
@@ -159,8 +159,6 @@ window.SITE_CONTENT = {
         heading: "Ми ще тут",
         lines: [
           { text: "Reddit", url: "https://www.reddit.com/user/BugaiGames/" },
-          { text: "Google Play", url: "" },
-          { text: "Steam", url: "" },
         ],
       },
     ],
