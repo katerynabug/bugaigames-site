@@ -215,8 +215,8 @@
   /* ============================================================ */
   /* Section heading                                               */
   /* ============================================================ */
-  section { padding: 220px 0; position: relative; z-index: 5; }
-  .section-head { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 140px; }
+  section { padding: 140px 0; position: relative; z-index: 5; }
+  .section-head { display: grid; grid-template-columns: 1fr; gap: 32px; margin-bottom: 88px; }
   @media(min-width:900px){ .section-head { grid-template-columns: 200px 1fr 280px; gap: 60px; align-items: end; } }
   .section-num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--fg-dim); letter-spacing: 0.08em; text-transform: uppercase; display: flex; align-items: center; gap: 12px; }
   .section-num .square { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -229,7 +229,7 @@
   /* ============================================================ */
   .games { display: grid; grid-template-columns: 1fr; gap: 12px; border-top: 1px solid var(--line); }
   .game { display: grid; grid-template-columns: 60px 1fr auto; align-items: center; gap: 32px; padding: 56px 0; border-bottom: 1px solid var(--line); position: relative; transition: padding .4s ease; }
-  @media(min-width:900px){ .game { grid-template-columns: 80px 1.2fr 1fr 1fr 220px; gap: 48px; padding: 72px 12px; } }
+  @media(min-width:900px){ .game { grid-template-columns: 1.2fr 1fr 0.8fr 220px; gap: 48px; padding: 52px 12px; } }
   .game:hover { padding-left: 32px; padding-right: 32px; }
   .game::before { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: 0; background: var(--bg-2); opacity: 0; transition: opacity .4s ease; z-index: -1; border-radius: 4px; }
   .game:hover::before { opacity: 1; }
@@ -387,6 +387,28 @@
   @media (max-width: 480px) {
     .hero-headline { font-size: clamp(36px, 12vw, 52px) !important; }
     .section-title { font-size: clamp(28px, 9.5vw, 40px); }
+  }
+
+  /* Games on phones: each game is a picture card, the featured one (Faino) at full height */
+  .game-art, .game-chip { display: none; }
+  @media (max-width: 899px) {
+    .games { border-top: 0; gap: 16px; }
+    .game { display: flex; flex-direction: column; justify-content: flex-end; gap: 8px !important; min-height: 300px; padding: 20px !important; border: 0; border-radius: 16px; overflow: hidden; background: var(--bg-2); isolation: isolate; }
+    .game.featured { min-height: 0; aspect-ratio: 3 / 4; }
+    .game::before { display: none; }
+    .game-art { display: block; position: absolute; inset: 0; z-index: -2; }
+    .game-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block; }
+    .game-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,14,31,0) 20%, rgba(10,14,31,0.82) 58%, rgba(10,14,31,0.97)); }
+    .game.featured .game-art::after { background: linear-gradient(rgba(10,14,31,0) 45%, rgba(10,14,31,0.85) 75%, rgba(10,14,31,0.97)); }
+    .game-chip { display: inline-flex; align-self: flex-start; align-items: center; gap: 7px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: rgba(10,14,31,0.72); border: 1px solid rgba(241,237,228,0.25); color: var(--fg); }
+    .game-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--fg-dim); }
+    .game-chip.live::before { background: var(--accent-3); }
+    .game-chip.testing::before { background: var(--accent-2); }
+    .game-chip.coming-soon::before { background: var(--accent); }
+    .game-name { font-size: clamp(28px, 8vw, 36px) !important; text-align: left; align-self: stretch; transform: none !important; }
+    .game:hover .game-name { color: var(--fg); }
+    .game-desc { display: block; color: #d3d5df; font-size: 14px; }
+    .game-meta, .game-cta, .game-num { display: none !important; }
   }
 </style>
 </head>
@@ -578,35 +600,37 @@
     '<h2 class="section-title">' + esc(gs.title || '') + '</h2>' +
     '<p class="section-aside">' + esc(gs.aside || '') + '</p>';
 
-  // What each status in content.js says: under the platforms, and on the button.
+  // What each status in content.js says, once per game: on the button (on phones, on the picture).
+  // "available" shows the store instead (store.pre + store.name in content.js).
   var STATUS = {
-    'available':   { label: 'Уже доступно' },
-    'testing':     { label: 'Закритий тест', pre: 'Ще не вийшла', name: 'Тестуємо' },
-    'coming-soon': { label: 'У розробці', pre: 'Незабаром', name: 'У розробці' },
-    'on-hold':     { label: 'На паузі', pre: 'Поки що', name: 'На паузі' }
+    'available':   {},
+    'testing':     { name: 'Закритий тест' },
+    'coming-soon': { name: 'У розробці' },
+    'on-hold':     { name: 'На паузі' }
   };
   var games = C.games || [];
-  var total = games.length;
-  document.getElementById('gamesList').innerHTML = games.map(function(g, i){
-    var num = String(total - i).padStart(2, '0');
+  document.getElementById('gamesList').innerHTML = games.map(function(g){
     var href = g.page || ('game.html?game=' + encodeURIComponent(g.slug || ''));
     var status = STATUS[g.status] || STATUS['available'];
     var st = g.store || {};
     var cta;
     if (status.name) {
       cta = '<span class="game-cta coming">' + (st.icon ? '<span class="store-glyph">' + storeIcon(st.icon) + '</span>' : '<span class="status-dot"></span>') +
-            '<span class="store-label"><span class="store-pre">' + status.pre + '</span><span class="store-name">' + status.name + '</span></span></span>';
+            '<span class="store-label"><span class="store-name">' + status.name + '</span></span></span>';
     } else {
       cta = '<span class="game-cta"><span class="store-glyph">' + storeIcon(st.icon) + '</span>' +
             '<span class="store-label"><span class="store-pre">' + esc(st.pre || 'Доступно в') + '</span>' +
             '<span class="store-name">' + esc(st.name || 'Магазин') + '</span></span></span>';
     }
     var platforms = (g.meta && g.meta.platforms) ? g.meta.platforms : '';
-    return '<a href="' + escAttr(href) + '" class="game reveal" data-preview="' + escAttr(g.slug || '') + '">' +
-      '<span class="game-num">→ ' + num + '</span>' +
+    var chip = status.name || st.pre || '';
+    var chipKind = g.status === 'available' ? 'live' : (g.status || '');
+    return '<a href="' + escAttr(href) + '" class="game reveal' + (g.featured ? ' featured' : '') + '" data-preview="' + escAttr(g.slug || '') + '">' +
+      (g.keyArt ? '<span class="game-art"><img src="' + escAttr(g.keyArt) + '" alt="" loading="lazy"></span>' : '') +
+      '<span class="game-chip ' + escAttr(chipKind) + '">' + esc(chip) + '</span>' +
       '<h3 class="game-name">' + titleHTML(g.name, g.italicWord) + '</h3>' +
       '<p class="game-desc">' + esc(g.pitch || '') + '</p>' +
-      '<div class="game-meta"><strong>' + esc(platforms || '—') + '</strong><span>' + status.label + '</span></div>' +
+      '<div class="game-meta"><strong>' + esc(platforms || '—') + '</strong></div>' +
       cta + '</a>';
   }).join('');
 

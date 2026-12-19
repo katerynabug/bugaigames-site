@@ -42,6 +42,7 @@ window.SITE_CONTENT = {
     {
       slug: "faino",
       name: "Faino",
+      featured: true,
       italicWord: "",
       page: "faino/",
       pitch: "Ігри для компанії: передавайте один телефон по колу або грайте в спільній кімнаті з голосовим чатом.",
@@ -127,9 +128,9 @@ window.SITE_CONTENT = {
   contactSection: {
     sectionNumber: "02",
     sectionLabel: "КОНТАКТИ",
-    title: "Є ідея для гри? Чи пропозиція від видавця?",
-    titleItalicWord: "ідея",
-    aside: "Відповідаємо на кожен лист протягом тижня, навіть якщо мусимо чемно відмовити.",
+    title: "Потрібна допомога чи хочеш працювати з нами?",
+    titleItalicWord: "допомога",
+    aside: "Граєш у Faino чи інші наші ігри? Пиши на support@bugaigames.com. Преса, партнери й видавці: адреса нижче. Ми читаємо кожен лист.",
     columns: [
       {
         heading: "Студія",
@@ -152,6 +153,7 @@ window.SITE_CONTENT = {
       {
         heading: "Контакти",
         lines: [
+          { text: "support@bugaigames.com", url: "mailto:support@bugaigames.com" },
           { text: "EMAIL", url: "EMAIL" },
         ],
       },

@@ -152,6 +152,7 @@ window.SITE_CONTENT = {
     {
       slug: "faino",
       name: "Faino",
+      featured: true,             // shown as the biggest card on phones
       italicWord: "",
       page: "faino/",
       pitch: "Party games for friends: pass one phone around, or share a room with voice chat.",
@@ -264,10 +265,10 @@ window.SITE_CONTENT = {
   contactSection: {
     sectionNumber: "02",         // "03" again when the studio section is shown
     sectionLabel: "CONTACT",
-    title: "Got a game idea? Or a publishing offer?",
+    title: "Need help, or want to work with us?",
     // OPTIONAL: one word from the title to show in orange italic. Leave "" for none.
-    titleItalicWord: "idea?",
-    aside: "We answer every email within a week — even the ones we have to politely turn down.",
+    titleItalicWord: "help,",
+    aside: "Players: write to support@bugaigames.com about Faino or our other games. Press, partners and publishers: the address below. We read every email.",
 
     // The four columns of links at the very bottom.
     // Each column has a heading and a list of lines.
@@ -295,6 +296,7 @@ window.SITE_CONTENT = {
         heading: "Contact",
         lines: [
           // This one is filled in automatically from the "email" at the top.
+          { text: "support@bugaigames.com", url: "mailto:support@bugaigames.com" },
           { text: "EMAIL", url: "EMAIL" },
         ],
       },
