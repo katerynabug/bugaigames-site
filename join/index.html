@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<!--
+  Faino's invite link, https://bugaigames.com/join?CODE (the app's DeepLinks.WebJoin). A phone with Faino opens the link straight in
+  the app (Android App Links / iOS Universal Links, from /.well-known/), so this page is only seen without the app: the room code
+  first, Copy, the store, and "Open it" for a phone whose link check failed. Language: the phone's (en, ar, uk, ru, pt), else English.
+  The code is read from the address and used only when it is exactly six letters or digits.
+-->
+<title>Join a Faino room</title>
+<meta name="description" content="Your friend invited you to a Faino room. Get Faino and join with the room code." />
+<meta name="robots" content="noindex" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Faino" />
+<meta property="og:title" content="Join my Faino room" />
+<meta property="og:description" content="Party games over live voice. Tap to join with the room code." />
+<meta property="og:image" content="https://bugaigames.com/faino/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="theme-color" content="#4d1bb8" />
+<link rel="icon" type="image/png" href="/faino/images/icon.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700&family=Funnel+Display:wght@600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --violet: #4d1bb8; --violet-deep: #2a0d6e; --ink: #1a1530; --cream: #fffdf8;
+    --yellow: #ffc61a; --lavender: #ece4fb; --dim: #5b5375;
+    --display: 'Funnel Display', 'Cairo', 'Inter Tight', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: linear-gradient(170deg, var(--violet) 0%, var(--violet-deep) 100%) fixed; min-height: 100%; }
+  body { font-family: 'Inter Tight', 'Cairo', system-ui, sans-serif; color: var(--ink); min-height: 100vh;
+         display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 28px 18px; -webkit-font-smoothing: antialiased; }
+  [dir="rtl"] body { font-family: 'Cairo', system-ui, sans-serif; }
+  .card { width: 100%; max-width: 420px; background: var(--lavender); border-radius: 32px; padding: 28px 24px 24px; text-align: center;
+          box-shadow: 0 24px 60px rgba(10, 4, 40, 0.45); }
+  .fai { width: 120px; height: 120px; margin: -88px auto 4px; display: block; }
+  h1 { font-family: var(--display); font-size: 28px; line-height: 1.15; font-weight: 700; }
+  .lead { color: var(--dim); font-size: 17px; line-height: 1.4; margin: 8px 0 18px; }
+  .code { font-family: 'Inter Tight', system-ui, sans-serif; direction: ltr; display: flex; justify-content: center; gap: 8px; margin-bottom: 14px; }
+  .code span { width: 46px; height: 58px; border-radius: 14px; background: #fff; display: grid; place-items: center;
+               font-size: 30px; font-weight: 700; box-shadow: 0 2px 0 rgba(26, 21, 48, 0.08); }
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 58px; border-radius: 29px; border: 0;
+         font: inherit; font-size: 19px; font-weight: 700; text-decoration: none; cursor: pointer; color: var(--ink); }
+  .copy { background: var(--cream); box-shadow: 0 4px 0 #d8ceb6; margin-bottom: 22px; }
+  .copy[data-done] { background: #e3f7c8; box-shadow: 0 4px 0 #b6d98e; }
+  .store { background: var(--yellow); box-shadow: 0 4px 0 #d69d00; }
+  .open { display: inline-block; margin-top: 18px; color: var(--violet); font-weight: 700; font-size: 17px; }
+  .steps { list-style: none; text-align: start; margin: 0 0 18px; font-size: 16px; line-height: 1.4; color: var(--ink); }
+  .steps li { display: flex; gap: 10px; align-items: baseline; margin-top: 8px; }
+  .steps b { flex: none; width: 26px; height: 26px; border-radius: 13px; background: var(--violet); color: #fff; display: grid; place-items: center; font-size: 14px; }
+  .nocode .code, .nocode .copy, .nocode .open, .nocode .steps { display: none; }
+  footer { margin-top: 22px; color: rgba(255, 255, 255, 0.7); font-size: 14px; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main class="card" id="card">
+  <img class="fai" src="/faino/images/fai-happy.webp" alt="" width="120" height="120" />
+  <h1 data-t="title">Join a Faino room</h1>
+  <p class="lead" data-t="lead">Your friend invited you. Room code:</p>
+  <div class="code" id="code" aria-label="Room code"></div>
+  <button class="btn copy" id="copy" type="button" data-t="copy">Copy code</button>
+  <ol class="steps">
+    <li><b>1</b><span data-t="step1">Get Faino</span></li>
+    <li><b>2</b><span data-t="step2">Open it and tap Join Room: the copied code goes in</span></li>
+  </ol>
+  <a class="btn store" id="store" href="https://play.google.com/store/apps/details?id=com.bugaigames.faino" data-t="store">Get it on Google Play</a>
+  <a class="open" id="open" href="#" data-t="open">Already have Faino? Open it</a>
+</main>
+<footer><a href="/faino/">Faino</a> · Bugai Games</footer>
+<script>
+(function () {
+  var T = {
+    en: { title: 'Join a Faino room', lead: 'Your friend invited you. Room code:', copy: 'Copy code', copied: 'Copied', step1: 'Get Faino',
+          step2: 'Open it and tap Join Room: the copied code goes in', store: 'Get it on Google Play', open: 'Already have Faino? Open it',
+          none: 'Ask your friend for the room code' },
+    ar: { title: 'ادخل غرفة فاينو', lead: 'صديقك دعاك. رمز الغرفة:', copy: 'انسخ الرمز', copied: 'تم النسخ', step1: 'نزّل فاينو',
+          step2: 'افتحه واضغط «ادخل غرفة»: الرمز المنسوخ يدخل وحده', store: 'نزّله من Google Play', open: 'عندك فاينو؟ افتحه',
+          none: 'اطلب رمز الغرفة من صديقك' },
+    uk: { title: 'Заходь у кімнату Faino', lead: 'Друг запросив тебе. Код кімнати:', copy: 'Скопіювати код', copied: 'Скопійовано', step1: 'Встанови Faino',
+          step2: 'Відкрий і натисни «Зайти в кімнату»: скопійований код підставиться сам', store: 'Завантажити з Google Play', open: 'Уже маєш Faino? Відкрий',
+          none: 'Попроси в друга код кімнати' },
+    ru: { title: 'Заходи в комнату Faino', lead: 'Друг пригласил тебя. Код комнаты:', copy: 'Скопировать код', copied: 'Скопировано', step1: 'Установи Faino',
+          step2: 'Открой и нажми «Войти в комнату»: скопированный код подставится сам', store: 'Скачать в Google Play', open: 'Уже есть Faino? Открой',
+          none: 'Попроси у друга код комнаты' },
+    pt: { title: 'Entra numa sala Faino', lead: 'Um amigo convidou-te. Código da sala:', copy: 'Copiar código', copied: 'Copiado', step1: 'Instala o Faino',
+          step2: 'Abre-o e toca em Entrar numa sala: o código copiado entra sozinho', store: 'Disponível no Google Play', open: 'Já tens o Faino? Abre-o',
+          none: 'Pede o código da sala ao teu amigo' }
+  };
+  var lang = 'en';
+  var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || 'en'];
+  for (var i = 0; i < prefs.length; i++) { var p = String(prefs[i]).slice(0, 2).toLowerCase(); if (T[p]) { lang = p; break; } }
+  var t = T[lang];
+  document.documentElement.lang = lang;
+  if (lang === 'ar') document.documentElement.dir = 'rtl';
+  var nodes = document.querySelectorAll('[data-t]');
+  for (var j = 0; j < nodes.length; j++) nodes[j].textContent = t[nodes[j].getAttribute('data-t')];
+
+  // the code: /join?CODE (the invite), also /join/?CODE (the site's redirect) and ?code=CODE; exactly six letters or digits
+  var raw = location.search.replace(/^\?/, '').split('&')[0];
+  if (raw.indexOf('=') >= 0) raw = raw.split('=')[1] || '';
+  try { raw = decodeURIComponent(raw); } catch (e) { raw = ''; }
+  var code = /^[A-Za-z0-9]{6}$/.test(raw) ? raw.toUpperCase() : null;
+  var card = document.getElementById('card');
+  if (!code) {
+    card.classList.add('nocode');
+    document.querySelector('[data-t="lead"]').textContent = t.none;
+    return;
+  }
+  document.title = t.title + ' · ' + code;
+  var box = document.getElementById('code');
+  for (var k = 0; k < code.length; k++) { var s = document.createElement('span'); s.textContent = code[k]; box.appendChild(s); }
+
+  var copy = document.getElementById('copy');
+  function copied() { copy.textContent = t.copied; copy.setAttribute('data-done', ''); }
+  function fallback() {
+    var area = document.createElement('textarea');
+    area.value = code; area.setAttribute('readonly', ''); area.style.position = 'fixed'; area.style.opacity = '0';
+    document.body.appendChild(area); area.select();
+    try { if (document.execCommand('copy')) copied(); } catch (e) {}
+    document.body.removeChild(area);
+  }
+  copy.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(copied, fallback);
+    else fallback();
+  });
+
+  var store = document.getElementById('store').href;
+  var android = /android/i.test(navigator.userAgent);
+  document.getElementById('open').href = android
+    ? 'intent://join/' + code + '#Intent;scheme=faino;package=com.bugaigames.faino;S.browser_fallback_url=' + encodeURIComponent(store) + ';end'
+    : 'faino://join/' + code;
+})();
+</script>
+</body>
+</html>

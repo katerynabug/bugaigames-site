@@ -1,0 +1,18 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bugaigames.faino",
+      "sha256_cert_fingerprints": ["DD:63:D2:23:AA:EC:DA:42:01:3C:5E:DE:80:14:0C:1F:D7:8B:57:4D:BE:4E:0F:A5:DD:D9:DF:4F:DF:A7:59:0F"]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.bugaigames.faino.test",
+      "sha256_cert_fingerprints": ["D4:30:67:42:48:86:97:8E:A0:5D:D6:34:BA:DD:6C:79:6D:58:9B:04:3A:FB:A3:49:27:09:F7:BD:0B:EB:F3:AA"]
+    }
+  }
+]

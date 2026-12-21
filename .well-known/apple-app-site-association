@@ -1,0 +1,10 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["38QDQR3WGJ.com.bugaigames.faino"],
+        "components": [{ "/": "/join*", "comment": "Faino invite link: bugaigames.com/join?CODE" }]
+      }
+    ]
+  }
+}
