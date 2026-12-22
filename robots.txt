@@ -1,0 +1,10 @@
+# Every crawler may read the whole site. The AI ones are named so that the choice is plain:
+# OAI-SearchBot (ChatGPT search), GPTBot (OpenAI training), PerplexityBot (Perplexity search), ClaudeBot (Anthropic).
+User-agent: *
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: ClaudeBot
+Allow: /
+
+Sitemap: https://bugaigames.com/sitemap.xml

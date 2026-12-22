@@ -95,6 +95,10 @@
   .game { color: var(--ink); border-radius: 28px; padding: 22px 22px 20px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); }
   .game img { width: 112px; height: 112px; margin-bottom: 16px; }
   .game h4 { font-family: var(--display); font-weight: 600; font-size: 25px; line-height: 1.1; letter-spacing: -0.015em; }
+  .game:has(h4 a) { position: relative; }
+  .game h4 a { text-decoration: none; }
+  .game h4 a::after { content: ""; position: absolute; inset: 0; border-radius: 28px; }
+  .game:hover h4 a { text-decoration: underline; }
   .game p { margin: 8px 0 18px; font-size: 17px; line-height: 1.42; }
   .facts { margin-top: auto; display: flex; flex-wrap: wrap; gap: 4px 14px; font-weight: 600; font-size: 14px; }
   .games.pass .game { display: grid; grid-template-columns: 104px 1fr; column-gap: 18px; align-content: start; }
@@ -249,20 +253,20 @@
 
     <div class="group"><h3>Free</h3></div>
     <ul class="games free">
-      <li class="game lilac"><img src="images/icon-impostor.webp" width="224" height="224" alt="" loading="lazy" /><h4>Impostor</h4><p>One of you doesn't know the secret word. Bluff, accuse, vote.</p><div class="facts"><span>4 to 12 players</span><span>One phone</span></div></li>
-      <li class="game sky"><img src="images/icon-whoami.webp" width="224" height="224" alt="" loading="lazy" /><h4>Who Am I?</h4><p>Ask yes-or-no questions until you work out who you are.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span></div></li>
-      <li class="game gold"><img src="images/icon-drawandguess.webp" width="224" height="224" alt="" loading="lazy" /><h4>Draw &amp; Guess</h4><p>Draw the word while everyone else races to guess it.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
-      <li class="game cream"><img src="images/icon-dobble.webp" width="224" height="224" alt="" loading="lazy" /><h4>Snap Match</h4><p>Spot the one picture two cards share before anyone else does.</p><div class="facts"><span>2 to 12 players</span><span>Quick Match</span></div></li>
+      <li class="game lilac"><img src="images/icon-impostor.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="impostor/">Impostor</a></h4><p>One of you doesn't know the secret word. Bluff, accuse, vote.</p><div class="facts"><span>4 to 12 players</span><span>One phone</span></div></li>
+      <li class="game sky"><img src="images/icon-whoami.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="who-am-i/">Who Am I?</a></h4><p>Ask yes-or-no questions until you work out who you are.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span></div></li>
+      <li class="game gold"><img src="images/icon-drawandguess.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="draw-and-guess/">Draw &amp; Guess</a></h4><p>Draw the word while everyone else races to guess it.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
+      <li class="game cream"><img src="images/icon-snapmatch.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="snap-match/">Snap Match</a></h4><p>Spot the one picture two cards share before anyone else does.</p><div class="facts"><span>2 to 12 players</span><span>Quick Match</span></div></li>
     </ul>
 
     <div class="group"><h3>With the Party Pass</h3></div>
     <ul class="games pass">
-      <li class="game mint"><img src="images/icon-hidethewords.webp" width="224" height="224" alt="" loading="lazy" /><h4>Hide the Words</h4><p>Smuggle secret words into a speech without getting caught.</p><div class="facts"><span>2 to 10 players</span><span>One phone</span></div></li>
-      <li class="game limey"><img src="images/icon-drawanddescribe.webp" width="224" height="224" alt="" loading="lazy" /><h4>Draw &amp; Describe</h4><p>A drawing becomes a sentence, the sentence becomes a drawing, and nobody knows where it ends.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
-      <li class="game sun"><img src="images/icon-oneletter.webp" width="224" height="224" alt="" loading="lazy" /><h4>One Letter Challenge</h4><p>One letter, one minute. An animal, a food, something to wear.</p><div class="facts"><span>2 to 10 players</span><span>Quick Match</span></div></li>
-      <li class="game peri"><img src="images/icon-codenames.webp" width="224" height="224" alt="" loading="lazy" /><h4>Word Spies</h4><p>Two teams, one-word clues, and one word you must never touch.</p><div class="facts"><span>4 to 12 players</span><span>Quick Match</span></div></li>
-      <li class="game lilac"><img src="images/icon-trivia.webp" width="224" height="224" alt="" loading="lazy" /><h4>Speed Quiz</h4><p>Tap the right answer first. A wrong answer costs you.</p><div class="facts"><span>2 to 12 players</span><span>Quick Match</span></div></li>
-      <li class="game cream"><img src="images/icon-wouldyourather.webp" width="224" height="224" alt="" loading="lazy" /><h4>Would You Rather</h4><p>Pick honestly, then guess what the room picked.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
+      <li class="game mint"><img src="images/icon-hidethewords.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="hide-the-words/">Hide the Words</a></h4><p>Smuggle secret words into a speech without getting caught.</p><div class="facts"><span>2 to 10 players</span><span>One phone</span></div></li>
+      <li class="game limey"><img src="images/icon-drawanddescribe.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="draw-and-describe/">Draw &amp; Describe</a></h4><p>A drawing becomes a sentence, the sentence becomes a drawing, and nobody knows where it ends.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
+      <li class="game sun"><img src="images/icon-oneletter.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="one-letter/">One Letter Challenge</a></h4><p>One letter, one minute. An animal, a food, something to wear.</p><div class="facts"><span>2 to 10 players</span><span>Quick Match</span></div></li>
+      <li class="game peri"><img src="images/icon-wordspies.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="word-spies/">Word Spies</a></h4><p>Two teams, one-word clues, and one word you must never touch.</p><div class="facts"><span>4 to 12 players</span><span>Quick Match</span></div></li>
+      <li class="game lilac"><img src="images/icon-trivia.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="speed-quiz/">Speed Quiz</a></h4><p>Tap the right answer first. A wrong answer costs you.</p><div class="facts"><span>2 to 12 players</span><span>Quick Match</span></div></li>
+      <li class="game cream"><img src="images/icon-wouldyourather.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="would-you-rather/">Would You Rather</a></h4><p>Pick honestly, then guess what the room picked.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>
     </ul>
     <p class="legend">One phone: you can also pass a single phone around. Quick Match: you can also play it with people you don't know.</p>
   </section>
