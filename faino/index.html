@@ -151,6 +151,8 @@
   footer { border-top: 1px solid var(--line); padding: 36px 0 44px; font-size: 15px; color: var(--fg-dim); }
   .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px 40px; }
   .foot nav { display: flex; flex-wrap: wrap; gap: 10px 26px; }
+  .foot.more { justify-content: flex-start; margin-bottom: 22px; padding-bottom: 22px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .foot.more span { color: var(--fg-dim); }
   footer a { text-underline-offset: 4px; text-decoration-color: var(--line); }
   footer a:hover { color: var(--fg); }
 
@@ -354,6 +356,16 @@
 </main>
 
 <footer>
+  <div class="wrap foot more">
+    <nav aria-label="Good for">
+      <span>Good for</span>
+      <a href="party-games-on-one-phone/">On one phone</a>
+      <a href="games-for-two-players/">For two players</a>
+      <a href="long-distance-games/">With friends far away</a>
+      <a href="games-for-big-groups/">For a big group</a>
+      <a href="party-games-without-equipment/">Without equipment</a>
+    </nav>
+  </div>
   <div class="wrap foot">
     <nav aria-label="Faino legal pages">
       <a href="../faino-privacy.html">Privacy policy</a>
