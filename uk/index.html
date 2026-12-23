@@ -467,14 +467,20 @@
   </div>
 </nav>
 
+<!-- The plain text inside the sections below is for search engines and AI assistants that run no scripts. translate/build_uk.py
+     writes it from content.js: never edit it by hand. The script at the end of the page replaces it with the designed version. -->
+
 <!-- HERO (filled from content.js — bold wordmark or sentence headline) -->
-<section class="hero" id="top"></section>
+<section class="hero" id="top"><h1>Bugai Games</h1><p>Атлантичне узбережжя · Португалія</p></section>
 
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="section-head reveal" id="workHead"></div>
-    <div class="games" id="gamesList"></div>
+    <div class="section-head reveal" id="workHead"><h2>Невеликі ігри, зроблені з турботою.</h2><p>Наші моди для Warhammer вже вийшли. Дві власні гри на підході.</p></div>
+    <div class="games" id="gamesList"><a href="faino/"><h3>Faino</h3><p>Ігри для компанії: передавайте один телефон по колу або грайте в спільній кімнаті з голосовим чатом.</p></a>
+<a href="rifts-and-potions/"><h3>Rifts &amp; Potions</h3><p>Вари зілля й відправляй героїв у походи з потрібними пляшечками в торбі.</p></a>
+<a href="mods/"><h3>Моди для Warhammer</h3><p>Моди для Total War: Warhammer III. Покращення, які загони заробляють у боях, лорди ШІ, що вчаться на поразках, і виправлення вильотів.</p></a>
+<a href="game.html?game=timeline-trivia"><h3>Timeline Trivia</h3><p>Що вище, старше чи швидше? Вгадуй і щоразу дізнавайся новий факт.</p></a></div>
   </div>
 </section>
 
@@ -489,10 +495,13 @@
 <!-- FOOTER / CONTACT -->
 <footer id="contact">
   <div class="wrap">
-    <div class="section-head reveal" id="contactHead" style="padding-top:0; margin-bottom:64px;"></div>
-    <h3 class="footer-cta reveal" id="footerCta"></h3>
-    <div class="footer-grid" id="footerGrid"></div>
-    <div class="footer-bottom" id="footerBottom"></div>
+    <div class="section-head reveal" id="contactHead" style="padding-top:0; margin-bottom:64px;"><h2>Потрібна допомога чи хочеш працювати з нами?</h2><p>Граєш у Faino чи інші наші ігри? Пиши на support@bugaigames.com. Преса, партнери й видавці: адреса нижче. Ми читаємо кожен лист.</p></div>
+    <h3 class="footer-cta reveal" id="footerCta"><a href="mailto:hello@bugaigames.com">hello@bugaigames.com</a></h3>
+    <div class="footer-grid" id="footerGrid"><h4>Студія</h4><p>Bugai Games</p><p>Портімау, Португалія</p>
+<h4>Сайт</h4><p><a href="mods/">Моди для Warhammer</a></p><p><a href="../privacy.html" hreflang="en">Політика приватності (англ.)</a></p><p><a href="../terms.html" hreflang="en">Умови користування (англ.)</a></p><p><a href="../faino-privacy.html" hreflang="en">Faino: приватність (англ.)</a></p><p><a href="../faino-terms.html" hreflang="en">Faino: умови (англ.)</a></p><p><a href="../faino-delete-account.html" hreflang="en">Faino: видалити акаунт (англ.)</a></p>
+<h4>Контакти</h4><p><a href="mailto:support@bugaigames.com">support@bugaigames.com</a></p><p><a href="mailto:hello@bugaigames.com">hello@bugaigames.com</a></p>
+<h4>Ми ще тут</h4><p><a href="https://www.reddit.com/user/BugaiGames/">Reddit</a></p></div>
+    <div class="footer-bottom" id="footerBottom"><span>© 2026 Bugai Games, Lda.</span> <span>Зроблено з турботою · Портімау → світ</span></div>
   </div>
 </footer>
 
@@ -571,8 +580,8 @@
     }).join('');
     heroSection.innerHTML =
       '<div class="hero-bold-stage">' + propsHTML +
-        '<div class="hero-bold-type"><div class="hero-bold-row t1">' + esc(wm.line1 || 'BUGAI') + '</div>' +
-        '<div class="hero-bold-row t2">' + esc(wm.line2 || 'GAMES') + '</div></div>' +
+        '<h1 class="hero-bold-type"><span class="hero-bold-row t1">' + esc(wm.line1 || 'BUGAI') + '</span> ' +
+        '<span class="hero-bold-row t2">' + esc(wm.line2 || 'GAMES') + '</span></h1>' +
       '</div>' +
       '<div class="hero-bold-foot"><div class="hero-bold-eyebrow">' + eyebrowHTML + '</div></div>';
   } else {

@@ -468,14 +468,20 @@
   </div>
 </nav>
 
+<!-- The plain text inside the sections below is for search engines and AI assistants that run no scripts. translate/build_uk.py
+     writes it from content.js: never edit it by hand. The script at the end of the page replaces it with the designed version. -->
+
 <!-- HERO (filled from content.js — bold wordmark or sentence headline) -->
-<section class="hero" id="top"></section>
+<section class="hero" id="top"><h1>Bugai Games</h1><p>Atlantic coast · Portugal</p></section>
 
 <!-- WORK -->
 <section id="work">
   <div class="wrap">
-    <div class="section-head reveal" id="workHead"></div>
-    <div class="games" id="gamesList"></div>
+    <div class="section-head reveal" id="workHead"><h2>Small games, made carefully.</h2><p>Our Warhammer mods are out now. Two games of our own are on the way.</p></div>
+    <div class="games" id="gamesList"><a href="faino/"><h3>Faino</h3><p>Party games for friends: pass one phone around, or share a room with voice chat.</p></a>
+<a href="rifts-and-potions/"><h3>Rifts &amp; Potions</h3><p>Brew potions and send heroes on expeditions with the right ones in their bags.</p></a>
+<a href="mods/"><h3>Warhammer mods</h3><p>Mods for Total War: Warhammer III. Upgrades your units earn, AI lords who learn from defeat, and crash fixes.</p></a>
+<a href="game.html?game=timeline-trivia"><h3>Timeline Trivia</h3><p>Which is taller, older or faster? Guess, and learn a fact either way.</p></a></div>
   </div>
 </section>
 
@@ -490,10 +496,13 @@
 <!-- FOOTER / CONTACT -->
 <footer id="contact">
   <div class="wrap">
-    <div class="section-head reveal" id="contactHead" style="padding-top:0; margin-bottom:64px;"></div>
-    <h3 class="footer-cta reveal" id="footerCta"></h3>
-    <div class="footer-grid" id="footerGrid"></div>
-    <div class="footer-bottom" id="footerBottom"></div>
+    <div class="section-head reveal" id="contactHead" style="padding-top:0; margin-bottom:64px;"><h2>Need help, or want to work with us?</h2><p>Players: write to support@bugaigames.com about Faino or our other games. Press, partners and publishers: the address below. We read every email.</p></div>
+    <h3 class="footer-cta reveal" id="footerCta"><a href="mailto:hello@bugaigames.com">hello@bugaigames.com</a></h3>
+    <div class="footer-grid" id="footerGrid"><h4>Studio</h4><p>Bugai Games</p><p>Portimão, Portugal</p>
+<h4>Site</h4><p><a href="mods/">Warhammer mods</a></p><p><a href="privacy.html">Privacy Policy</a></p><p><a href="terms.html">Terms of Service</a></p><p><a href="faino-privacy.html">Faino privacy</a></p><p><a href="faino-terms.html">Faino terms</a></p><p><a href="faino-delete-account.html">Faino: delete account</a></p>
+<h4>Contact</h4><p><a href="mailto:support@bugaigames.com">support@bugaigames.com</a></p><p><a href="mailto:hello@bugaigames.com">hello@bugaigames.com</a></p>
+<h4>Elsewhere</h4><p><a href="https://www.reddit.com/user/BugaiGames/">Reddit</a></p></div>
+    <div class="footer-bottom" id="footerBottom"><span>© 2026 Bugai Games, Lda.</span> <span>Built carefully · Portimão → World</span></div>
   </div>
 </footer>
 
@@ -572,8 +581,8 @@
     }).join('');
     heroSection.innerHTML =
       '<div class="hero-bold-stage">' + propsHTML +
-        '<div class="hero-bold-type"><div class="hero-bold-row t1">' + esc(wm.line1 || 'BUGAI') + '</div>' +
-        '<div class="hero-bold-row t2">' + esc(wm.line2 || 'GAMES') + '</div></div>' +
+        '<h1 class="hero-bold-type"><span class="hero-bold-row t1">' + esc(wm.line1 || 'BUGAI') + '</span> ' +
+        '<span class="hero-bold-row t2">' + esc(wm.line2 || 'GAMES') + '</span></h1>' +
       '</div>' +
       '<div class="hero-bold-foot"><div class="hero-bold-eyebrow">' + eyebrowHTML + '</div></div>';
   } else {

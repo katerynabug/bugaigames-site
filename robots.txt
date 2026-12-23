@@ -8,3 +8,4 @@ User-agent: ClaudeBot
 Allow: /
 
 Sitemap: https://bugaigames.com/sitemap.xml
+Sitemap: https://bugaigames.com/sitemap-mods.xml
