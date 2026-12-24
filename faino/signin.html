@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta name="robots" content="noindex">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; form-action http://127.0.0.1:*">
+    <title>Faino</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #6a2ee8; color: #fffdf8; font: 700 22px system-ui, sans-serif; text-align: center; }
+      p { padding: 0 32px; max-width: 24em; }
+    </style>
+  </head>
+  <body>
+    <p id="text"></p>
+    <script>
+      // Google and Apple send the player here after signing in, with the answer after the # of the address (it never reaches a server). This page hands it to the game that asked:
+      // to the page of the game in the same browser, or to the program on this computer, and to nobody else. It uses nothing from other sites.
+      // Two copies: beside the web game, and at bugaigames.com/faino/signin.html for every version of the program ever released. So the format of "state" may grow and never change:
+      //   1.w.<random>           the web game, listening on the channel "faino-signin-" + state
+      //   1.p.<port>.<random>    the program, listening on that port of 127.0.0.1 (Room/LoopbackAnswer.cs)
+      (function () {
+        var answer = location.hash.slice(1);
+        history.replaceState(null, "", location.pathname);
+        var texts = {
+          en: "Go back to Faino to sign in.",
+          ar: "ارجعوا إلى فاينو لتسجيل الدخول.",
+          uk: "Повернись у Faino, щоб увійти.",
+          ru: "Вернись в Faino, чтобы войти.",
+          pt: "Volta ao Faino para iniciar sessão."
+        };
+        var show = function () {
+          var language = (navigator.language || "en").slice(0, 2).toLowerCase();
+          if (!texts[language]) language = "en";
+          document.documentElement.lang = language;
+          document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+          document.getElementById("text").textContent = texts[language];
+        };
+        var state = new URLSearchParams(answer).get("state") || "";
+        var parts = state.split(".");
+        if (parts[0] === "1" && parts[1] === "w" && parts.length === 3) {
+          new BroadcastChannel("faino-signin-" + state).postMessage(answer);
+          setTimeout(function () { window.close(); show(); }, 300);
+        } else if (parts[0] === "1" && parts[1] === "p" && parts.length === 4 && /^[0-9]{4,5}$/.test(parts[2]) && +parts[2] >= 1024 && +parts[2] <= 65535) {
+          var form = document.createElement("form");
+          form.method = "POST";
+          form.action = "http://127.0.0.1:" + parts[2] + "/";
+          var field = document.createElement("input");
+          field.type = "hidden";
+          field.name = "answer";
+          field.value = answer;
+          form.appendChild(field);
+          document.body.appendChild(form);
+          form.submit();
+          setTimeout(show, 2000);
+        } else show();
+      })();
+    </script>
+  </body>
+</html>
