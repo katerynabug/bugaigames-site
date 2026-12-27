@@ -164,7 +164,7 @@ window.SITE_CONTENT = {
         ],
       },
     ],
-    copyright: "© 2026 Bugai Games, Lda.",
+    copyright: "© 2026 Bugai Games",
     tagline: "Зроблено з турботою · Портімау → світ",
   },
 };

@@ -309,7 +309,7 @@ window.SITE_CONTENT = {
     ],
 
     // The very bottom line.
-    copyright: "© 2026 Bugai Games, Lda.",
+    copyright: "© 2026 Bugai Games",
     tagline: "Built carefully · Portimão → World",
   },
 
