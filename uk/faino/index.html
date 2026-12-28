@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <script src="../../language.js"></script>
 <title>Faino: ігри для компанії | Bugai Games</title>
-<meta name="description" content="Десять ігор для компанії в одному застосунку: блефуй, малюй і вгадуй разом із друзями в голосовому чаті або передавайте один телефон по колу. Закритий тест у Google Play." />
+<meta name="description" content="Понад 10 ігор для компанії в одному застосунку: блефуйте, малюйте, вгадуйте й змагайтеся у вікторині з друзями в голосовому чаті або передавайте один телефон по колу. Закритий тест у Google Play." />
 <link rel="canonical" href="https://bugaigames.com/uk/faino/" />
 <link rel="alternate" hreflang="en" href="https://bugaigames.com/faino/" />
 <link rel="alternate" hreflang="uk" href="https://bugaigames.com/uk/faino/" />
@@ -14,7 +14,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bugai Games" />
 <meta property="og:title" content="Faino: ігри для компанії" />
-<meta property="og:description" content="Десять ігор для компанії в одному застосунку: блефуй, малюй і вгадуй разом із друзями в голосовому чаті або передавайте один телефон по колу." />
+<meta property="og:description" content="Понад 10 ігор для компанії в одному застосунку: блефуйте, малюйте, вгадуйте й змагайтеся у вікторині з друзями в голосовому чаті або передавайте один телефон по колу." />
 <meta property="og:url" content="https://bugaigames.com/uk/faino/" />
 <meta property="og:image" content="https://bugaigames.com/faino/og.jpg" />
 <meta property="og:image:width" content="1200" />
@@ -91,7 +91,7 @@
 
   /* Games */
   .games { display: grid; gap: 16px; }
-  .games.free { grid-template-columns: repeat(4, 1fr); }
+  .games.free { grid-template-columns: repeat(5, 1fr); }
   .games.pass { grid-template-columns: repeat(3, 1fr); }
   .game { color: var(--ink); border-radius: 28px; padding: 22px 22px 20px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); }
   .game img { width: 112px; height: 112px; margin-bottom: 16px; }
@@ -165,6 +165,8 @@
 
   @media (max-width: 1080px) {
     .games.free { grid-template-columns: repeat(2, 1fr); }
+    .games.free .game:last-child:nth-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: auto 1fr; column-gap: 18px; align-content: start; }
+    .games.free .game:last-child:nth-child(odd) img { grid-row: 1 / span 3; margin: 0; }
     .games.pass { grid-template-columns: repeat(2, 1fr); }
     .way.one, .way.quick { grid-template-columns: 1fr; }
     .way.one img, .way.quick img { width: 170px; justify-self: end; }
@@ -234,7 +236,7 @@
         <a class="back" href="../index.html#work">← Усі ігри</a>
         <h1><img class="wordmark" src="../../faino/images/wordmark.webp" width="900" height="456" alt="Faino" /></h1>
         <p class="promise">Ігри для компанії, щоб грати <span class="tag">разом</span></p>
-        <p class="lead">Десять маленьких ігор в одному застосунку. Відкрий кімнату, поділися кодом із друзями, говоріть наживо й змінюйте ігри, не виходячи з кімнати.</p>
+        <p class="lead">Понад 10 маленьких ігор в одному застосунку. Відкрий кімнату, поділися кодом із друзями, говоріть наживо й змінюйте ігри, не виходячи з кімнати.</p>
         <p class="status">Закритий тест у Google Play. Гра ще не вийшла.</p>
       </div>
       <div class="fan">
@@ -252,11 +254,12 @@
   <section id="games">
     <p class="num">01 / Ігри</p>
     <h2>Блефуй, малюй, вгадуй, сперечайся.</h2>
-    <p class="sub">Чотири гри безкоштовні. Ще шість відкриває Party Night або Party Card.</p>
+    <p class="sub">Частина ігор безкоштовна. Решту відкриває Party Night або Party Card.</p>
 
     <div class="group"><h3>Безкоштовні</h3></div>
     <ul class="games free">
       <li class="game lilac"><img src="../../faino/images/icon-impostor.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="impostor/">Самозванець</a></h4><p>Один із вас не знає таємного слова. Блефуй, звинувачуй, голосуй.</p><div class="facts"><span>4–12 гравців</span><span>Один телефон</span></div></li>
+      <li class="game limey"><img src="../../faino/images/icon-hidefrombu.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="hide-from-bu/">Сховайся від Бу</a></h4><p>Бу рахує, усі біжать. За найменші схованки — найбільший приз.</p><div class="facts"><span>2–12 гравців</span><span>Швидка гра</span></div></li>
       <li class="game sky"><img src="../../faino/images/icon-whoami.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="who-am-i/">Хто я?</a></h4><p>Став запитання «так чи ні», доки не здогадаєшся, хто ти.</p><div class="facts"><span>2–12 гравців</span><span>Один телефон</span></div></li>
       <li class="game gold"><img src="../../faino/images/icon-drawandguess.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="draw-and-guess/">Малюй і вгадуй</a></h4><p>Малюй слово, поки інші наввипередки його вгадують.</p><div class="facts"><span>2–12 гравців</span><span>Один телефон</span><span>Швидка гра</span></div></li>
       <li class="game cream"><img src="../../faino/images/icon-snapmatch.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="snap-match/">Знайди спільне</a></h4><p>Раніше за всіх знайди малюнок, який є на обох картках.</p><div class="facts"><span>2–12 гравців</span><span>Швидка гра</span></div></li>
@@ -291,11 +294,11 @@
         <img src="../../faino/images/room-code.webp" width="540" height="333" alt="Картка кімнати Faino з QR-кодом, кодом кімнати й кнопкою запрошення, а згори визирає Фай" loading="lazy" />
       </div>
       <div class="way one">
-        <div><h3>Один телефон</h3><p>У шість ігор можна грати, передаючи один телефон по колу. Без кімнати, без інтернету, без голосового чату.</p></div>
+        <div><h3>Один телефон</h3><p>У деякі ігри можна грати й на одному телефоні, передаючи його по колу. Без кімнати, без інтернету, без голосового чату.</p></div>
         <img src="../../faino/images/fai-chill.webp" width="400" height="349" alt="" loading="lazy" />
       </div>
       <div class="way quick">
-        <div><h3>Швидка гра</h3><p>Нікого поруч? У сім ігор можна зіграти у відкритій кімнаті з іншими гравцями. Ні голосового чату, ні листування з незнайомцями там немає.</p></div>
+        <div><h3>Швидка гра</h3><p>Нікого поруч? Заходь у відкриту кімнату й грай з іншими гравцями. Ні голосового чату, ні листування з незнайомцями там немає.</p></div>
         <img src="../../faino/images/fai-run.webp" width="482" height="418" alt="" loading="lazy" />
       </div>
     </div>
@@ -329,9 +332,9 @@
     <div>
       <p class="num" style="margin-top:0;font-size:12px">05 / Party Night і Party Card</p>
       <h2>Одна покупка відкриває ігри для всієї кімнати.</h2>
-      <p>Якщо в когось у закритій кімнаті є Party Night або Party Card, усім у ній доступні всі десять ігор. Кожен ведучий може один раз безкоштовно спробувати кожну з шести додаткових ігор.</p>
+      <p>Якщо в когось у закритій кімнаті є Party Night або Party Card, усім у ній доступні всі ігри. Кожен ведучий може один раз безкоштовно спробувати кожну з додаткових ігор.</p>
       <p class="terms">Party Night діє 12 годин. Party Card — твоя назавжди. За кожну — один платіж.</p>
-      <p class="small">У швидкій грі для шести додаткових ігор Party Card потрібна кожному гравцеві.</p>
+      <p class="small">У швидкій грі для додаткових ігор Party Card потрібна кожному гравцеві.</p>
     </div>
     <img src="../../faino/images/fai-winner.webp" width="399" height="417" alt="Фай у короні з піднятими вгору кулаками" loading="lazy" />
   </div>
