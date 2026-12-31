@@ -90,7 +90,7 @@
 
   /* Games */
   .games { display: grid; gap: 16px; }
-  .games.free { grid-template-columns: repeat(5, 1fr); }
+  .games.free { grid-template-columns: repeat(3, 1fr); }
   .games.pass { grid-template-columns: repeat(3, 1fr); }
   .game { color: var(--ink); border-radius: 28px; padding: 22px 22px 20px; display: flex; flex-direction: column; box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); }
   .game img { width: 112px; height: 112px; margin-bottom: 16px; }
@@ -258,6 +258,7 @@
     <div class="group"><h3>Free</h3></div>
     <ul class="games free">
       <li class="game lilac"><img src="images/icon-impostor.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="impostor/">Impostor</a></h4><p>One of you doesn't know the secret word. Bluff, accuse, vote.</p><div class="facts"><span>4 to 12 players</span><span>One phone</span></div></li>
+      <li class="game sun"><img src="images/icon-mafia.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="mafia/">Mafia</a></h4><p>Everyone picks at night, everyone votes by day. The phone is the narrator.</p><div class="facts"><span>5 to 12 players</span><span>One phone</span></div></li>
       <li class="game limey"><img src="images/icon-hidefrombu.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="hide-from-bu/">Hide from Bu</a></h4><p>Bu counts, everyone runs. The smallest hiding places pay the most.</p><div class="facts"><span>2 to 12 players</span><span>Quick Match</span></div></li>
       <li class="game sky"><img src="images/icon-whoami.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="who-am-i/">Who Am I?</a></h4><p>Ask yes-or-no questions until you work out who you are.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span></div></li>
       <li class="game gold"><img src="images/icon-drawandguess.webp" width="224" height="224" alt="" loading="lazy" /><h4><a href="draw-and-guess/">Draw &amp; Guess</a></h4><p>Draw the word while everyone else races to guess it.</p><div class="facts"><span>2 to 12 players</span><span>One phone</span><span>Quick Match</span></div></li>

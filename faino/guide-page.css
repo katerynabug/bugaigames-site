@@ -36,3 +36,4 @@ section > p + .steps { margin-top: 32px; }
   .script q { font-size: 20px; }
 }
 @media (max-width: 360px) { .mix thead th { font-size: 11px; padding-inline-end: 6px; } }
+section > p + .settings { margin-top: 26px; }
